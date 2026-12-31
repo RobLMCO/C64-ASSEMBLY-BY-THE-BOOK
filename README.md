@@ -43,9 +43,15 @@ B18: COMPUTE!'s First Book of Commodore 64 Sound and Graphics (1983)
 
 B19: The Final Cartridge III (German and Italian manual editions)
 
+B20: SUPER Pascal Compiler and Software Development System by H. Schnepf (1986, third printing 1987)
+
+B21: Super C for the C-128 or C-64 by Franz J. Hauck and Thomas Eirich (1986)
+
+B22: Super Expander 64 (Commodore Electronics Ltd.)
+
 ## Listing reference catalog
 
-- [All source indexes](LISTINGS.md): 316 numbered program/example/listing locators across B1, B2, B4 and B5; B3 and B6–B19 add 262 section locators and 803 candidate code-bearing pages (not unique programs); B11, B15, B16 and B18 add 312 candidate numbered caption identifiers.
+- [All source indexes](LISTINGS.md): 316 numbered program/example/listing locators across B1, B2, B4 and B5; B3 and B6–B22 add 325 section locators and 899 candidate code-bearing pages (not unique programs); B11, B15, B16 and B18 add 312 candidate numbered caption identifiers.
 - [B1](B1/INDEX.md) — SID techniques and BASIC sound programs
 - [B2](B2/INDEX.md) — 6510 assembly fundamentals, graphics, input and I/O
 - [B3](B3/INDEX.md) — arithmetic, addressing, graphics, sprites and sound/interrupts
@@ -65,6 +71,9 @@ B19: The Final Cartridge III (German and Italian manual editions)
 - [B17](B17/INDEX.md) — Italian assembler/disassembler manual
 - [B18](B18/INDEX.md) — graphics and general sound-device programming
 - [B19](B19/INDEX.md) — Final Cartridge BASIC and monitor reference, German and Italian editions
+- [B20](B20/INDEX.md) — Pascal and integrated 6510 assembler
+- [B21](B21/INDEX.md) — C compiler, linker and memory reference
+- [B22](B22/INDEX.md) — extended BASIC graphics and control commands
 - [P1](P1/README.md) — a separately supplied Tic Tac Toe code draft, with known assembly blockers.
 
 ## New independent examples
