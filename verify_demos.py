@@ -4,7 +4,7 @@ from pathlib import Path
 import re, hashlib, json
 OPS={
  ('cld','imp'):0xd8,('clc','imp'):0x18,('rts','imp'):0x60,('inx','imp'):0xe8,('dex','imp'):0xca,('lsr','imp'):0x4a,('pha','imp'):0x48,('pla','imp'):0x68,
- ('lda','imm'):0xa9,('lda','abs'):0xad,('ldx','imm'):0xa2,('adc','imm'):0x69,('adc','abs'):0x6d,('and','imm'):0x29,('eor','imm'):0x49,('ora','imm'):0x09,('cpx','imm'):0xe0,('cmp','imm'):0xc9,
+ ('lda','imm'):0xa9,('lda','abs'):0xad,('lda','absx'):0xbd,('ldx','imm'):0xa2,('adc','imm'):0x69,('adc','abs'):0x6d,('and','imm'):0x29,('eor','imm'):0x49,('ora','imm'):0x09,('cpx','imm'):0xe0,('cmp','imm'):0xc9,
  ('sta','abs'):0x8d,('sta','absx'):0x9d,('bne','rel'):0xd0,('beq','rel'):0xf0,('bmi','rel'):0x30,
 }
 LEN={'imp':1,'imm':2,'abs':3,'absx':3,'rel':2}
@@ -74,6 +74,11 @@ for p in sorted(root.glob('B*/*DEMO*.asm')):
  elif 'HEX_NIBBLE' in name:
   for q in range(256):
    m,k=run(code,{0xc100:q});assert m[0xc101]==ord(format(q&15,'X'))
+ elif 'COPY_TEXT_ROW' in name:
+  for seed in range(256):
+   src=bytes((seed+13*x)&255 for x in range(40))
+   m,k=run(code,{**{0xc100+i:b for i,b in enumerate(src)},0xc13f:0x5a,0xc168:0xa5})
+   assert m[0xc140:0xc168]==src and m[0xc100:0xc128]==src and m[0xc13f]==0x5a and m[0xc168]==0xa5
  elif 'ADD16' in name:
   m,k=run(code);assert list(m[0xc100:0xc103])==[0x69,0x49,0]
  elif 'MASK' in name:

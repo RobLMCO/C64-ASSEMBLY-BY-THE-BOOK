@@ -14,6 +14,7 @@ These are original, independent beginner exercises, not transcriptions. Each ASM
 | B5 sprite | 63 bytes of sprite data, pointer and register results checked using simulated memory. |
 | B5 raster | Simulated register sequence reached expected end; original border color restored. |
 | B6 hexadecimal nibble | All 256 possible input bytes tested against the expected uppercase hexadecimal digit for the low nibble. |
+| B12 text row copy | 256 deterministic input patterns; exact 40-byte copy, source and guard bytes unchanged. |
 
 The included `verify_demos.py` is a small independent 6502 instruction-subset encoder and execution checker, not a cycle-accurate emulator. It tests these specific demos and verifies branch offsets and the expected data writes. From the repository root run `python verify_demos.py`. VIC-II/SID/CIA behavior and visual/timing results require real hardware or VICE. The supplied Tic Tac Toe draft is excluded from those passing tests.
 

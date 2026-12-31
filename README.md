@@ -25,9 +25,21 @@ B9: Assembler/Monitor 64 by Lothar Englisch (1984)
 
 B10: HESMON 64 (Human Engineered Software, copyright 1982)
 
+B11: Machine Language for Beginners — Richard Mansfield (1983)
+
+B12: Commodore 64 Programmer's Reference Guide — Commodore (1982; third printing 1983)
+
+B13: Mapping the Commodore 64 — Sheldon Leemon (1984)
+
+B14: The Advanced Commodore 64 Handbook — Peter Lupton and Frazer Robinson (1984)
+
+B15: Programming the Commodore 64: The Definitive Guide — Raeto Collin West (1985)
+
+B16: Creating Arcade Games on the Commodore 64 — Robert Camp (1984)
+
 ## Listing reference catalog
 
-- [All source indexes](LISTINGS.md): 316 numbered program/example/listing locators across B1, B2, B4 and B5; B3 and B6–B10 add 108 section locators and 112 candidate code-bearing pages (not unique programs).
+- [All source indexes](LISTINGS.md): 316 numbered program/example/listing locators across B1, B2, B4 and B5; B3 and B6–B16 add 212 section locators and 744 candidate code-bearing pages (not unique programs); B11, B15 and B16 add 279 candidate numbered caption identifiers.
 - [B1](B1/INDEX.md) — SID techniques and BASIC sound programs
 - [B2](B2/INDEX.md) — 6510 assembly fundamentals, graphics, input and I/O
 - [B3](B3/INDEX.md) — arithmetic, addressing, graphics, sprites and sound/interrupts
@@ -38,11 +50,17 @@ B10: HESMON 64 (Human Engineered Software, copyright 1982)
 - [B8](B8/INDEX.md) — Merlin 64 assembler reference
 - [B9](B9/INDEX.md) — Abacus assembler/monitor reference
 - [B10](B10/INDEX.md) — HESMON monitor reference
+- [B11](B11/INDEX.md) — Machine Language for Beginners — Richard Mansfield (1983)
+- [B12](B12/INDEX.md) — Commodore 64 Programmer's Reference Guide — Commodore (1982; third printing 1983)
+- [B13](B13/INDEX.md) — Mapping the Commodore 64 — Sheldon Leemon (1984)
+- [B14](B14/INDEX.md) — The Advanced Commodore 64 Handbook — Peter Lupton and Frazer Robinson (1984)
+- [B15](B15/INDEX.md) — Programming the Commodore 64: The Definitive Guide — Raeto Collin West (1985)
+- [B16](B16/INDEX.md) — Creating Arcade Games on the Commodore 64 — Robert Camp (1984)
 - [P1](P1/README.md) — a separately supplied Tic Tac Toe code draft, with known assembly blockers.
 
 ## New independent examples
 
-The 10 DEMO files in B1–B6 illustrate the topics in the reference PDFs in newly authored code. They are **not exact transcriptions of the published books' program bodies**. The sources are copyright-restricted, so the catalog gives page locations without uploading the books or their full listings. The existing B1 source listing is unchanged.
+The 11 DEMO files in B1–B12 illustrate the topics in the reference PDFs in newly authored code. They are **not exact transcriptions of the published books' program bodies**. The sources are copyright-restricted, so the catalog gives page locations without uploading the books or their full listings. The existing B1 source listing is unchanged.
 
 For assembly demos, assemble one file at a time in KickAssembler, load the resulting PRG at its specified address and use `SYS 49152`. Check each file's initial comments for expected memory results and hardware assumptions. [Validation and usage notes](DEMO_VALIDATION.md).
 
