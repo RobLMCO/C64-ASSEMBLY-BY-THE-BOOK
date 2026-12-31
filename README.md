@@ -2,7 +2,7 @@
 A reference of Commodore 64 Assembly Language Programming code listings from original books and mags
 
 
-B1: Compute!'s Beginner's Guide to Commodore 64 Sound by John Heilborn 1985
+B1: Compute!'s Beginner's Guide to Commodore 64 Sound by John Heilborn 1984 (copyright year verified in the PDF)
 https://ia802305.us.archive.org/0/items/COMPUTES_Beginners_Guide_to_C64_Sound_1984_COMPUTE_Publications_a/COMPUTES_Beginners_Guide_to_C64_Sound_1984_COMPUTE_Publications_a.pdf
 
 B2: Assembly Language Programming with the Commodore 64 by Marvin L. De Jong 1984
@@ -10,3 +10,24 @@ https://archive.org/details/Assembly_Language_Programming_With_the_Commodore_64_
 
 B3: Commodore 64/128 Assembly Language Programming by Mark Andrews 1985
 https://datassette.s3.us-west-004.backblazeb2.com/livros/commodore_64_128_assembly_language_programming.pdf
+
+B4: Commodore 64 Assembly Language Programming by Derek Bush and Peter Holmes (1983/1984)
+
+B5: Commodore 64 Assembly Language Arcade Game Programming by Steve Bress (1985)
+
+## Listing reference catalog
+
+- [All source indexes](LISTINGS.md): 316 numbered program/example/listing locators across B1, B2, B4 and B5; B3 adds 17 section locators and 69 OCR candidate code pages.
+- [B1](B1/INDEX.md) — SID techniques and BASIC sound programs
+- [B2](B2/INDEX.md) — 6510 assembly fundamentals, graphics, input and I/O
+- [B3](B3/INDEX.md) — arithmetic, addressing, graphics, sprites and sound/interrupts
+- [B4](B4/INDEX.md) — Dr. Watson chapter-relative program locators
+- [B5](B5/INDEX.md) — arcade programming, Appendix C source and data-file locators
+- [P1](P1/README.md) — a separately supplied Tic Tac Toe code draft, with known assembly blockers.
+
+## New independent examples
+
+The DEMO files in B1–B5 illustrate the topics in the reference PDFs in newly authored code. They are **not exact transcriptions of the published books' program bodies**. The sources are copyright-restricted, so the catalog gives page locations without uploading the books or their full listings. The existing B1 source listing is unchanged.
+
+For assembly demos, assemble one file at a time in KickAssembler, load the resulting PRG at its specified address and use `SYS 49152`. Check each file's initial comments for expected memory results and hardware assumptions. [Validation and usage notes](DEMO_VALIDATION.md).
+

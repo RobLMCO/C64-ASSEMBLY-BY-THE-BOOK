@@ -1,0 +1,99 @@
+# B3: Commodore 64/128 Assembly Language Programming — Mark Andrews (1985)
+
+Source: first edition, third printing (1986); 344 PDF pages. Image-only scan: all 344 pages were OCR-read. Chapter starting pages are transcribed as locators, one-based PDF pages are based on the observed printed-page offset of 14. Many programs have unnumbered headings; code-bearing pages below are candidates detected by OCR, not a count of distinct programs. No original source code is reproduced.
+
+| Section | Topic | Printed page | PDF page |
+|---|---|---|---|
+| Chapter 1 | Assembly-language foundations | 3 | 17 |
+| Chapter 2 | Numeric bases | 19 | 33 |
+| Chapter 3 | Computer architecture | 35 | 49 |
+| Chapter 4 | Writing programs and assemblers | 45 | 59 |
+| Chapter 5 | Running programs | 69 | 83 |
+| Chapter 6 | Addressing | 91 | 105 |
+| Chapter 7 | Branches and loops | 109 | 123 |
+| Chapter 8 | Bit operations | 129 | 143 |
+| Chapter 9 | Arithmetic | 143 | 157 |
+| Chapter 10 | Memory map | 163 | 177 |
+| Chapter 11 | High-resolution graphics and joystick | 185 | 199 |
+| Chapter 12 | Graphics drawing | 201 | 215 |
+| Chapter 13 | Character sets | 219 | 233 |
+| Chapter 14 | Sprites | 241 | 255 |
+| Chapter 15 | Sound and interrupts | 261 | 275 |
+| Appendix A | 6510 instruction set | 281 | 295 |
+| Appendix B | Additional programs | 295 | 309 |
+
+## OCR-detected code-bearing pages
+
+These 69 page anchors contain at least three recognizable numbered 6510/BASIC instruction lines. They can include continuation pages, examples, or repeated listings; OCR can miss other pages. Confirm characters against the page image before assembling. No source instructions are reproduced.
+
+| Printed page | PDF page | OCR instruction-line matches |
+|---|---|---|
+| 8 | 22 | 5 |
+| 27 | 41 | 5 |
+| 30 | 44 | 7 |
+| 31 | 45 | 7 |
+| 32 | 46 | 5 |
+| 49 | 63 | 4 |
+| 57 | 71 | 4 |
+| 58 | 72 | 6 |
+| 61 | 75 | 6 |
+| 62 | 76 | 5 |
+| 77 | 91 | 4 |
+| 85 | 99 | 8 |
+| 88 | 102 | 4 |
+| 93 | 107 | 6 |
+| 95 | 109 | 6 |
+| 96 | 110 | 3 |
+| 97 | 111 | 8 |
+| 98 | 112 | 8 |
+| 105 | 119 | 11 |
+| 110 | 124 | 8 |
+| 115 | 129 | 5 |
+| 117 | 131 | 6 |
+| 119 | 133 | 6 |
+| 120 | 134 | 20 |
+| 124 | 138 | 30 |
+| 127 | 141 | 3 |
+| 131 | 145 | 3 |
+| 132 | 146 | 8 |
+| 133 | 147 | 7 |
+| 138 | 152 | 13 |
+| 139 | 153 | 14 |
+| 140 | 154 | 5 |
+| 144 | 158 | 6 |
+| 145 | 159 | 9 |
+| 146 | 160 | 8 |
+| 147 | 161 | 9 |
+| 149 | 163 | 24 |
+| 150 | 164 | 9 |
+| 151 | 165 | 8 |
+| 152 | 166 | 27 |
+| 186 | 200 | 13 |
+| 190 | 204 | 4 |
+| 193 | 207 | 4 |
+| 194 | 208 | 5 |
+| 205 | 219 | 30 |
+| 207 | 221 | 25 |
+| 209 | 223 | 22 |
+| 210 | 224 | 29 |
+| 211 | 225 | 34 |
+| 213 | 227 | 5 |
+| 222 | 236 | 22 |
+| 223 | 237 | 29 |
+| 224 | 238 | 4 |
+| 227 | 241 | 10 |
+| 230 | 244 | 30 |
+| 237 | 251 | 21 |
+| 247 | 261 | 27 |
+| 251 | 265 | 23 |
+| 253 | 267 | 35 |
+| 255 | 269 | 33 |
+| 265 | 279 | 4 |
+| 272 | 286 | 4 |
+| 273 | 287 | 12 |
+| 276 | 290 | 24 |
+| 295 | 309 | 10 |
+| 296 | 310 | 13 |
+| 297 | 311 | 17 |
+| 301 | 315 | 23 |
+| 307 | 321 | 31 |
