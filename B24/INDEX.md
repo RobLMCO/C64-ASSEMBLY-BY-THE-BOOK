@@ -104,3 +104,9 @@ Two distinct editions of the same user guide: original US edition (second printi
 | Quick reference | 198 |
 
 32 candidate non-music BASIC code-bearing pages (four or more numbered statement-like matches): 51, 56, 57, 58, 59, 60, 62, 64, 65, 72, 73, 74, 78, 84, 88, 92, 93, 113, 114, 115, 116, 117, 118, 119, 120, 123, 144, 145, 146, 185, 188, 189. Candidate page anchors can include multiple programs, repeated examples or false matches.
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).

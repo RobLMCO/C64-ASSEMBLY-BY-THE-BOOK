@@ -35,3 +35,14 @@ Source: first edition/printing, TAB Books; 276 PDF pages. All 31 Appendix C list
 | C-29 | LOOKUP | BIN | 258 | 248 |
 | C-30 | BOGSPR | BIN | 259 | 249 |
 | C-31 | OOPLOT | SRC | 262 | 252 |
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. The executable files in this folder were checked as follows; the location-only rows above are not executable.
+
+| Listing | Kick Assembler / tokenizer | VICE 3.9 | Actual observation |
+|---|---|---|---|
+| [B5_CH7_PG30_DEMO_SPRITE.asm](B5_CH7_PG30_DEMO_SPRITE.asm) | PASS | PASS | Verified 63 bytes of $FF at $2000–$203E; guard $203F remained $A5. Pointer $07F8=$80; X/Y=100/110; sprite 0 enabled, high-X and multicolor bits clear, color low nibble 7, VIC bank 0. Register and RAM verification only; no screenshot/physical display comparison. |
+| [B5_CH7_PG33_DEMO_RASTER.asm](B5_CH7_PG33_DEMO_RASTER.asm) | PASS | PASS | PAL VIC-II monitor trace: border write $06 at raster $60 cycle $12, restoration to color $0E at raster $61 cycle $10 (61 cycles later; readback $FE). Returned at raster $61 cycle $16. Actual raster timing checked; no screenshot/physical display comparison. |
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).

@@ -88,3 +88,8 @@ The 11 DEMO files in B1–B12 illustrate the topics in the reference PDFs in new
 
 For assembly demos, assemble one file at a time in KickAssembler, load the resulting PRG at its specified address and use `SYS 49152`. Check each file's initial comments for expected memory results and hardware assumptions. [Validation and usage notes](DEMO_VALIDATION.md).
 
+## Assembly and VICE verification (2026-12-31)
+
+**2026-12-31 verification:** Kick Assembler 5.25 and VICE x64sc 3.9 were run against every existing source listing. Ten assembly demonstrations assembled and passed the emulator checks; the Tic Tac Toe draft failed assembly. Two BASIC V2 listings tokenized and ran in VICE; the original sound listing returned to READY but failed the sound objective because volume never became nonzero. The independent SID exercise passed. Source files are unchanged. Location-only references are not executable listings and are not marked as verified.
+
+[Per-listing results, build hashes, and repeat instructions](DEMO_VALIDATION.md).

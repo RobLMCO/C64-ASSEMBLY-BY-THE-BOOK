@@ -28,3 +28,13 @@ Source: Brady Communications Company, 350-page scan. The table of contents and p
 Automated scan of all 350 PDF pages (OCR for image-only sources). The following 22 PDF pages contain at least four instruction-like or BASIC-statement-like lines. These are candidate page anchors, not unique program counts or confirmed transcriptions; OCR and pattern matching may miss or misidentify listings.
 
 3, 25, 48, 73, 74, 76, 77, 129, 136, 137, 139, 146, 152, 156, 162, 164, 165, 172, 174, 262, 263, 266
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. The executable files in this folder were checked as follows; the location-only rows above are not executable.
+
+| Listing | Kick Assembler / tokenizer | VICE 3.9 | Actual observation |
+|---|---|---|---|
+| [B6_CH3_DEMO_HEX_NIBBLE.asm](B6_CH3_DEMO_HEX_NIBBLE.asm) | PASS | PASS | Ran all 256 possible input bytes through VICE; $C101 matched uppercase hexadecimal character for the low nibble in every case; input at $C100 unchanged. |
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).

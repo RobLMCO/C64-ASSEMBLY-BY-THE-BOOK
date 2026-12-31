@@ -84,3 +84,13 @@ Source: Dr. Watson Computer Learning Series, 243 PDF pages, with supplemental ca
 | 8.16 | 8-20 | 146 |
 | 8.22 | 8-22 | 148 |
 | 8.23 | 8-22 | 148 |
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. The executable files in this folder were checked as follows; the location-only rows above are not executable.
+
+| Listing | Kick Assembler / tokenizer | VICE 3.9 | Actual observation |
+|---|---|---|---|
+| [B4_CH4_DEMO_MULTIPLY.asm](B4_CH4_DEMO_MULTIPLY.asm) | PASS | PASS | $C100/$C101=$DD/$00 (13 × 17 = 221). |
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).

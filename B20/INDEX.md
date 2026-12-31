@@ -30,3 +30,9 @@ Companion-language development reference with a built-in 6510 assembler. 239 PDF
 48 pages with four or more 6510/Pascal instruction-like lines; recognition and syntax matching can miss or misidentify listings. These are candidate page anchors, not unique programs. 
 
 13, 58, 61, 63, 68, 73, 74, 94, 97, 115, 117, 118, 137, 138, 140, 141, 148, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 198, 199, 200, 201, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 215, 216, 217
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).

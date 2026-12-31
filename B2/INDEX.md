@@ -133,3 +133,16 @@ PDF extent: 316 pages. Printed-page numbers use the scan pagination offset verif
 | Example 12-9 | 252 | 266 | Location only |
 | Example 12-10 | 254 | 268 | Location only |
 | Example 12-11 | 254 | 268 | Location only |
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. The executable files in this folder were checked as follows; the location-only rows above are not executable.
+
+| Listing | Kick Assembler / tokenizer | VICE 3.9 | Actual observation |
+|---|---|---|---|
+| [B2_CH12_PG231_DEMO_JOYSTICK.asm](B2_CH12_PG231_DEMO_JOYSTICK.asm) | PASS | PASS | Normal idle CIA1 $DC00 read $7F; $C100=$00. VICE binary monitor with control-port 2 I/O simulation injected all 32 active-low five-bit input patterns; $C100 returned $00–$1F exactly, and returned to $00 on release. No physical joystick used. |
+| [B2_CH4_PG64_DEMO_ADD16.asm](B2_CH4_PG64_DEMO_ADD16.asm) | PASS | PASS | $C100–$C102 = $69,$49,$00 ($4969, carry 0). |
+| [B2_CH5_PG82_DEMO_MASK.asm](B2_CH5_PG82_DEMO_MASK.asm) | PASS | PASS | $C100–$C102 = $B2,$A0,$B6. |
+| [B2_CH8_PG137_DEMO_VISIBLE_SCREEN.asm](B2_CH8_PG137_DEMO_VISIBLE_SCREEN.asm) | PASS | PASS | Initialized $0400–$07FF to $A5. All 1,000 visible cells became $20; the final 24 bytes including sprite pointers stayed $A5. |
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).

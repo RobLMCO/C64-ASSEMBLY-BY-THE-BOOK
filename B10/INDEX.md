@@ -28,3 +28,9 @@ Automated scan of all 18 PDF pages (OCR for image-only sources). The following 1
 ## Alternate scan
 
 A 20-page English scan names Terry Peterson on its title page. Its tutorial and command pages correspond to the 18-page scan above; for the original PDF pages 2–16, the alternate coordinates are 3–17 (offset +1). The copyright notice is on alternate PDF page 19. This is a redundant scan of the same manual, not another unique book.
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).

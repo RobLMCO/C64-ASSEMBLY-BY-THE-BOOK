@@ -30,3 +30,9 @@ BASIC extension reference for graphics, sprites, controller input and general so
 8 pages with four or more extended BASIC statement-like lines; recognition and syntax matching can miss or misidentify listings. These are candidate page anchors, not unique programs. Only graphics/control programming pages are counted, excluding sound/music examples. 
 
 14, 16, 25, 28, 35, 41, 43, 44
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).

@@ -32,3 +32,13 @@
 Scanned the existing PDF text layer on all 504 pages; 10 pages yielded no text (including blank pages and illustrated dividers). 65 pages match at least four instruction-like or BASIC-statement-like lines. These are page anchors, not unique listings or proof of complete OCR.
 
 37, 38, 42, 43, 44, 53, 54, 58, 62, 63, 64, 65, 68, 70, 80, 87, 88, 93, 94, 95, 96, 102, 111, 130, 162, 163, 164, 165, 169, 175, 182, 197, 239, 240, 247, 248, 267, 268, 269, 270, 292, 299, 302, 303, 304, 306, 308, 309, 310, 311, 313, 317, 318, 321, 360, 361, 362, 371, 372, 386, 427, 428, 429, 430, 431
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. The executable files in this folder were checked as follows; the location-only rows above are not executable.
+
+| Listing | Kick Assembler / tokenizer | VICE 3.9 | Actual observation |
+|---|---|---|---|
+| [B12_DEMO_COPY_TEXT_ROW.asm](B12_DEMO_COPY_TEXT_ROW.asm) | PASS | PASS | A deterministic 40-byte RAM pattern ($C100–$C127) copied exactly to $C140–$C167; input and all surrounding checked guard bytes unchanged. |
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).

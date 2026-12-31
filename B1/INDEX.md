@@ -80,3 +80,14 @@ PDF extent: 260 pages. Printed-page numbers use the scan pagination offset verif
 | Program 5-14 | 193 | 221 | Location only |
 | Program 5-15 | 194 | 222 | Location only |
 | Program 5-16 | 195 | 223 | Location only |
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. The executable files in this folder were checked as follows; the location-only rows above are not executable.
+
+| Listing | Kick Assembler / tokenizer | VICE 3.9 | Actual observation |
+|---|---|---|---|
+| [B1_CH1_PG19_PROGRAM1_1.bas](B1_CH1_PG19_PROGRAM1_1.bas) | N/A — BASIC V2, petcat tokenization PASS | EXECUTION PASS / SOUND FAIL | Returned to BASIC READY after RUN. SID trace shows $D404=$40,$41,$40; only $D418 write was $00. Line 30 volume-on is inside REM; the program is silent after reset. VICE reSID PCM was zero during the sustained gate window (61,553 central samples). Line 70 also writes $D407 (voice 2 frequency low), rather than both voice 1 envelope registers. Preserve the original transcription; fix in a separate revision if requested. |
+| [DEMO_SID_SINGLE_TONE.bas](DEMO_SID_SINGLE_TONE.bas) | N/A — BASIC V2, petcat tokenization PASS | PASS | Returned to READY. SID trace: $D418=$00,$08,$00; $D404=$00,$11,$10,$00. Nonzero reSID PCM during gate-on window (21,529 of 21,554 central samples; RMS 643.5 in 16-bit units). Volume was muted and gate closed at end; no subjective audio review. |
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).

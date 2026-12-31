@@ -97,3 +97,13 @@ These 69 page anchors contain at least three recognizable numbered 6510/BASIC in
 | 297 | 311 | 17 |
 | 301 | 315 | 23 |
 | 307 | 321 | 31 |
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. The executable files in this folder were checked as follows; the location-only rows above are not executable.
+
+| Listing | Kick Assembler / tokenizer | VICE 3.9 | Actual observation |
+|---|---|---|---|
+| [B3_CH8_PG129_DEMO_BIT_FIELDS.asm](B3_CH8_PG129_DEMO_BIT_FIELDS.asm) | PASS | PASS | $C100/$C101 = $0A/$0B from input $AB. |
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).

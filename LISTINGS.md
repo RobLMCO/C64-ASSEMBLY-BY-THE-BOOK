@@ -37,3 +37,9 @@ Combined across 24 reference titles: 316 earlier numbered listing locators, 312 
 Source books reserve publication rights. The indexes are finding aids. DEMO files are independently authored examples illustrating the documented topics; they are not purported transcriptions. The existing B1 program remains unchanged.
 
 The source review includes distinct language and edition variants within their parent title; an alternate HESMON scan was reconciled. Three application/game manuals without direct coding references were omitted.
+
+## Assembly and VICE verification (2026-12-31)
+
+**2026-12-31 verification:** Kick Assembler 5.25 and VICE x64sc 3.9 were run against every existing source listing. Ten assembly demonstrations assembled and passed the emulator checks; the Tic Tac Toe draft failed assembly. Two BASIC V2 listings tokenized and ran in VICE; the original sound listing returned to READY but failed the sound objective because volume never became nonzero. The independent SID exercise passed. Source files are unchanged. Location-only references are not executable listings and are not marked as verified.
+
+[Per-listing results, build hashes, and repeat instructions](DEMO_VALIDATION.md).

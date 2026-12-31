@@ -137,3 +137,9 @@
 Scanned the existing PDF text layer on all 373 pages; 32 pages yielded no text (including blank pages and illustrated dividers). 124 pages match at least four instruction-like or BASIC-statement-like lines. These are page anchors, not unique listings or proof of complete OCR.
 
 54, 59, 65, 66, 68, 69, 70, 72, 73, 81, 82, 91, 92, 94, 95, 96, 106, 115, 119, 120, 121, 123, 124, 126, 129, 130, 131, 132, 133, 134, 135, 136, 139, 140, 141, 142, 157, 165, 166, 172, 173, 181, 182, 183, 186, 187, 189, 191, 192, 193, 196, 197, 208, 209, 210, 216, 217, 219, 223, 224, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 239, 240, 245, 246, 247, 248, 250, 251, 253, 254, 257, 260, 261, 270, 274, 275, 276, 277, 278, 279, 280, 281, 282, 284, 285, 286, 287, 288, 292, 294, 295, 296, 297, 299, 300, 317, 318, 327, 328, 330, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 360, 361
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).

@@ -63,3 +63,9 @@
 Scanned the existing PDF text layer on all 257 pages; 13 pages yielded no text (including blank pages and illustrated dividers). 86 pages match at least four instruction-like or BASIC-statement-like lines. These are page anchors, not unique listings or proof of complete OCR.
 
 11, 12, 17, 18, 24, 25, 29, 30, 31, 33, 41, 46, 60, 61, 62, 70, 72, 73, 80, 85, 86, 89, 90, 91, 92, 93, 94, 97, 98, 100, 103, 107, 108, 124, 133, 134, 135, 136, 139, 140, 141, 142, 143, 144, 145, 146, 150, 151, 152, 153, 154, 158, 159, 160, 161, 164, 165, 166, 167, 168, 169, 170, 171, 173, 174, 175, 176, 177, 178, 179, 180, 197, 202, 205, 206, 215, 217, 218, 234, 235, 239, 240, 242, 244, 246, 247
+
+## Assembly and VICE verification (2026-12-31)
+
+Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
+
+[Full validation report and build hashes](../DEMO_VALIDATION.md).
