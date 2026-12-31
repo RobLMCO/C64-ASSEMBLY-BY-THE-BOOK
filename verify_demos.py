@@ -71,6 +71,9 @@ for p in sorted(root.glob('B*/*DEMO*.asm')):
  code=assemble(p);name=p.stem
  if 'JOYSTICK' in name:
   m,k=run(code,{0xdc00:0xed});assert m[0xc100]==0x12
+ elif 'HEX_NIBBLE' in name:
+  for q in range(256):
+   m,k=run(code,{0xc100:q});assert m[0xc101]==ord(format(q&15,'X'))
  elif 'ADD16' in name:
   m,k=run(code);assert list(m[0xc100:0xc103])==[0x69,0x49,0]
  elif 'MASK' in name:

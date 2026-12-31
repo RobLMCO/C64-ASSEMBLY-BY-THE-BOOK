@@ -1,0 +1,26 @@
+# B10: HESMON 64 — Human Engineered Software
+
+18-page scan. Copyright notice 1982 on PDF page 17; filename identifies 1983. PDF page coordinates only. Tutorial/access-command reference; no cartridge software or program bodies reproduced.
+
+| Topic | Printed page | PDF page |
+|---|---|---|
+| Monitor beginner tutorial | — | 2 |
+| Register inspection and modification | — | 3 |
+| Example machine-language output loop | — | 4 |
+| Command reference | — | 5 |
+| Breakpoint and tracing examples | — | 6 |
+| Disassembly example | — | 7 |
+| Search sequence command | — | 9 |
+| Memory display | — | 10 |
+| Output/print command | — | 11 |
+| Save command | — | 12 |
+| Single step | — | 13 |
+| Returning to BASIC | — | 14 |
+| Monitor cautions | — | 15 |
+| Command summary appendix | — | 16 |
+
+## Candidate code-bearing pages
+
+Automated scan of all 18 PDF pages (OCR for image-only sources). The following 1 PDF pages contain at least four instruction-like or BASIC-statement-like lines. These are candidate page anchors, not unique program counts or confirmed transcriptions; OCR and pattern matching may miss or misidentify listings.
+
+3

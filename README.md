@@ -15,19 +15,34 @@ B4: Commodore 64 Assembly Language Programming by Derek Bush and Peter Holmes (1
 
 B5: Commodore 64 Assembly Language Arcade Game Programming by Steve Bress (1985)
 
+B6: Machine Language for the Commodore 64 and Other Commodore Computers by Jim Butterfield (1984)
+
+B7: The Commodore 64 Macro Assembler Development System (Commodore, 1982)
+
+B8: Merlin 64: The Macro Assembler for the Commodore 64 by Glen Bredon (1984)
+
+B9: Assembler/Monitor 64 by Lothar Englisch (1984)
+
+B10: HESMON 64 (Human Engineered Software, copyright 1982)
+
 ## Listing reference catalog
 
-- [All source indexes](LISTINGS.md): 316 numbered program/example/listing locators across B1, B2, B4 and B5; B3 adds 17 section locators and 69 OCR candidate code pages.
+- [All source indexes](LISTINGS.md): 316 numbered program/example/listing locators across B1, B2, B4 and B5; B3 and B6–B10 add 108 section locators and 112 candidate code-bearing pages (not unique programs).
 - [B1](B1/INDEX.md) — SID techniques and BASIC sound programs
 - [B2](B2/INDEX.md) — 6510 assembly fundamentals, graphics, input and I/O
 - [B3](B3/INDEX.md) — arithmetic, addressing, graphics, sprites and sound/interrupts
 - [B4](B4/INDEX.md) — Dr. Watson chapter-relative program locators
 - [B5](B5/INDEX.md) — arcade programming, Appendix C source and data-file locators
+- [B6](B6/INDEX.md) — machine language and the Commodore system
+- [B7](B7/INDEX.md) — Commodore macro assembler reference
+- [B8](B8/INDEX.md) — Merlin 64 assembler reference
+- [B9](B9/INDEX.md) — Abacus assembler/monitor reference
+- [B10](B10/INDEX.md) — HESMON monitor reference
 - [P1](P1/README.md) — a separately supplied Tic Tac Toe code draft, with known assembly blockers.
 
 ## New independent examples
 
-The DEMO files in B1–B5 illustrate the topics in the reference PDFs in newly authored code. They are **not exact transcriptions of the published books' program bodies**. The sources are copyright-restricted, so the catalog gives page locations without uploading the books or their full listings. The existing B1 source listing is unchanged.
+The 10 DEMO files in B1–B6 illustrate the topics in the reference PDFs in newly authored code. They are **not exact transcriptions of the published books' program bodies**. The sources are copyright-restricted, so the catalog gives page locations without uploading the books or their full listings. The existing B1 source listing is unchanged.
 
 For assembly demos, assemble one file at a time in KickAssembler, load the resulting PRG at its specified address and use `SYS 49152`. Check each file's initial comments for expected memory results and hardware assumptions. [Validation and usage notes](DEMO_VALIDATION.md).
 
