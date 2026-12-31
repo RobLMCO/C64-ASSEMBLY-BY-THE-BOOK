@@ -49,9 +49,13 @@ B21: Super C for the C-128 or C-64 by Franz J. Hauck and Thomas Eirich (1986)
 
 B22: Super Expander 64 (Commodore Electronics Ltd.)
 
+B23: Buddy 64/128 Assembly Development System by Chris Miller (1990)
+
+B24: Commodore 64 User’s Guide (1982 and 1984 editions)
+
 ## Listing reference catalog
 
-- [All source indexes](LISTINGS.md): 316 numbered program/example/listing locators across B1, B2, B4 and B5; B3 and B6–B22 add 325 section locators and 899 candidate code-bearing pages (not unique programs); B11, B15, B16 and B18 add 312 candidate numbered caption identifiers.
+- [All source indexes](LISTINGS.md): 316 numbered program/example/listing locators across B1, B2, B4 and B5; B3 and B6–B24 add 430 section locators and 960 candidate code-bearing pages (not unique programs); B11, B15, B16 and B18 add 312 candidate numbered caption identifiers.
 - [B1](B1/INDEX.md) — SID techniques and BASIC sound programs
 - [B2](B2/INDEX.md) — 6510 assembly fundamentals, graphics, input and I/O
 - [B3](B3/INDEX.md) — arithmetic, addressing, graphics, sprites and sound/interrupts
@@ -74,6 +78,8 @@ B22: Super Expander 64 (Commodore Electronics Ltd.)
 - [B20](B20/INDEX.md) — Pascal and integrated 6510 assembler
 - [B21](B21/INDEX.md) — C compiler, linker and memory reference
 - [B22](B22/INDEX.md) — extended BASIC graphics and control commands
+- [B23](B23/INDEX.md) — Buddy 6510 assembly development system
+- [B24](B24/INDEX.md) — BASIC programming and device references in two User’s Guide editions
 - [P1](P1/README.md) — a separately supplied Tic Tac Toe code draft, with known assembly blockers.
 
 ## New independent examples

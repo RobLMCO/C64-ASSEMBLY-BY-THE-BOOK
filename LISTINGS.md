@@ -29,6 +29,11 @@ These indexes are derived from the C64 reference PDFs in the owner’s library. 
 - [B21](./B21/INDEX.md): 23 section locators and 40 candidate C code pages
 - [B22](./B22/INDEX.md): 20 section locators and 8 candidate extended BASIC code pages
 
-Combined across 22 reference titles: 316 earlier numbered listing locators, 312 additional candidate numbered caption identifiers, 325 section locators and 899 candidate code-bearing pages. These are different kinds of anchors and may overlap. Candidate caption matches and code page hits need manual confirmation; textless pages are identified in each new index.
+- [B23](./B23/INDEX.md): 20 section locators and 8 candidate 6510 code pages
+- [B24](./B24/INDEX.md): 85 section locators and 53 candidate BASIC code pages across two editions
+
+Combined across 24 reference titles: 316 earlier numbered listing locators, 312 additional candidate numbered caption identifiers, 430 section locators and 960 candidate code-bearing pages. These are different kinds of anchors and may overlap. Candidate caption matches and code page hits need manual confirmation; textless pages are identified in each new index.
 
 Source books reserve publication rights. The indexes are finding aids. DEMO files are independently authored examples illustrating the documented topics; they are not purported transcriptions. The existing B1 program remains unchanged.
+
+The source review includes distinct language and edition variants within their parent title; an alternate HESMON scan was reconciled. Three application/game manuals without direct coding references were omitted.
