@@ -21,6 +21,10 @@ These indexes are derived from the C64 reference PDFs in the owner’s library. 
 - [B15](./B15/INDEX.md): 21 section locators, 146 candidate numbered caption identifiers, 207 candidate code pages
 - [B16](./B16/INDEX.md): 17 section locators, 103 candidate numbered caption identifiers, 124 candidate code pages
 
-Combined across 16 sources: 316 earlier numbered listing locators, 279 additional candidate numbered caption identifiers, 212 section locators and 744 candidate code-bearing pages. These are different kinds of anchors and may overlap. Candidate caption matches and code page hits need manual confirmation; textless pages are identified in each new index.
+- [B17](./B17/INDEX.md): 12 section locators and 3 candidate code pages
+- [B18](./B18/INDEX.md): 20 section locators, 33 candidate numbered identifiers and 56 candidate code pages
+- [B19](./B19/INDEX.md): 18 section locators across the two language editions
+
+Combined across 19 reference titles: 316 earlier numbered listing locators, 312 additional candidate numbered caption identifiers, 262 section locators and 803 candidate code-bearing pages. These are different kinds of anchors and may overlap. Candidate caption matches and code page hits need manual confirmation; textless pages are identified in each new index.
 
 Source books reserve publication rights. The indexes are finding aids. DEMO files are independently authored examples illustrating the documented topics; they are not purported transcriptions. The existing B1 program remains unchanged.

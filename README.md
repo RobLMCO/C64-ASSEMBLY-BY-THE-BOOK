@@ -23,7 +23,7 @@ B8: Merlin 64: The Macro Assembler for the Commodore 64 by Glen Bredon (1984)
 
 B9: Assembler/Monitor 64 by Lothar Englisch (1984)
 
-B10: HESMON 64 (Human Engineered Software, copyright 1982)
+B10: HESMON 64 by Terry Peterson (Human Engineered Software, copyright 1982)
 
 B11: Machine Language for Beginners — Richard Mansfield (1983)
 
@@ -37,9 +37,15 @@ B15: Programming the Commodore 64: The Definitive Guide — Raeto Collin West (1
 
 B16: Creating Arcade Games on the Commodore 64 — Robert Camp (1984)
 
+B17: Assembler/Disassembler per il Commodore 64 by A. Bleasby (1985)
+
+B18: COMPUTE!'s First Book of Commodore 64 Sound and Graphics (1983)
+
+B19: The Final Cartridge III (German and Italian manual editions)
+
 ## Listing reference catalog
 
-- [All source indexes](LISTINGS.md): 316 numbered program/example/listing locators across B1, B2, B4 and B5; B3 and B6–B16 add 212 section locators and 744 candidate code-bearing pages (not unique programs); B11, B15 and B16 add 279 candidate numbered caption identifiers.
+- [All source indexes](LISTINGS.md): 316 numbered program/example/listing locators across B1, B2, B4 and B5; B3 and B6–B19 add 262 section locators and 803 candidate code-bearing pages (not unique programs); B11, B15, B16 and B18 add 312 candidate numbered caption identifiers.
 - [B1](B1/INDEX.md) — SID techniques and BASIC sound programs
 - [B2](B2/INDEX.md) — 6510 assembly fundamentals, graphics, input and I/O
 - [B3](B3/INDEX.md) — arithmetic, addressing, graphics, sprites and sound/interrupts
@@ -56,6 +62,9 @@ B16: Creating Arcade Games on the Commodore 64 — Robert Camp (1984)
 - [B14](B14/INDEX.md) — The Advanced Commodore 64 Handbook — Peter Lupton and Frazer Robinson (1984)
 - [B15](B15/INDEX.md) — Programming the Commodore 64: The Definitive Guide — Raeto Collin West (1985)
 - [B16](B16/INDEX.md) — Creating Arcade Games on the Commodore 64 — Robert Camp (1984)
+- [B17](B17/INDEX.md) — Italian assembler/disassembler manual
+- [B18](B18/INDEX.md) — graphics and general sound-device programming
+- [B19](B19/INDEX.md) — Final Cartridge BASIC and monitor reference, German and Italian editions
 - [P1](P1/README.md) — a separately supplied Tic Tac Toe code draft, with known assembly blockers.
 
 ## New independent examples

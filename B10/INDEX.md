@@ -1,4 +1,4 @@
-# B10: HESMON 64 — Human Engineered Software
+# B10: HESMON 64 — Terry Peterson, Human Engineered Software
 
 18-page scan. Copyright notice 1982 on PDF page 17; filename identifies 1983. PDF page coordinates only. Tutorial/access-command reference; no cartridge software or program bodies reproduced.
 
@@ -24,3 +24,7 @@
 Automated scan of all 18 PDF pages (OCR for image-only sources). The following 1 PDF pages contain at least four instruction-like or BASIC-statement-like lines. These are candidate page anchors, not unique program counts or confirmed transcriptions; OCR and pattern matching may miss or misidentify listings.
 
 3
+
+## Alternate scan
+
+A 20-page English scan names Terry Peterson on its title page. Its tutorial and command pages correspond to the 18-page scan above; for the original PDF pages 2–16, the alternate coordinates are 3–17 (offset +1). The copyright notice is on alternate PDF page 19. This is a redundant scan of the same manual, not another unique book.
