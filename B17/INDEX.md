@@ -28,3 +28,17 @@ Italian translation of Commodore 64 Machine Code Assembler/Disassembler, McGraw-
 Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+## PDF source verification (2027-01-01)
+
+Reviewed all three indexed candidate pages (PDF 9, 10 and 16), plus adjacent pages 8, 11 and 17. PDF edition: 24 pages. The textless PDF was rendered and OCR was checked visually for the damaged SAVE operand. Tests used local transcriptions, Kick Assembler 5.25 and VICE x64sc 3.9 (PAL, stock C64 ROMs). No source or binary is published.
+
+| PDF / printed page | Classification / verification | Evidence |
+|---|---|---|
+| 9 / 7 | Assembler syntax examples only | Branch and label operand illustrations, not complete programs. |
+| 10 / 8 | 16-bit addition fragment: PASS | Assembled with fixture labels and RTS; $00FF + $FF01 produced $0000 with carry set. |
+| 11 / 9 | Self-modifying jump fragment: PASS | Assembled with a return harness and executed; the target operand changed from $6000 to $5000. The modified jump itself was not executed. |
+| 16 / 14 | SAVE example: FAIL as printed; correction partially verified | The indexed load in line 170 is missing the index register after the comma; Kick Assembler rejected it. Adding X locally assembled successfully. The emulator reached the real KERNAL SAVE entry with A=$FB, start pointer $3039 (12345), X/Y=$31/$D4 (54321), filename length 9, logical/physical/secondary addresses 1/1/1. Tape writing was not exercised; do not mark full SAVE behavior as passed. |
+| 17 / 15 | Pointer increment / KERNAL CHROUT: PASS | The complete continuation listed here was assembled. A pointer initialized to $51FF advanced to $5200, read character $41, and the actual ROM CHROUT placed its screen code $01 at $04F0; returned to caller. |
+
+**Summary:** four distinct units examined; three assembled and passed their stated functional checks, one original source failed assembly; the corrected SAVE build passed parameter-level testing only. Remaining syntax examples are not independently executable. The proprietary assembler/disassembler utility itself was not tested.
