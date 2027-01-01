@@ -36,3 +36,15 @@ Automated scan of all 75 PDF pages (OCR for image-only sources). The following 4
 Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+## Source-PDF review and functional verification (2027-01-01)
+
+Reviewed all four indexed candidate pages (14, 22, 61, 62), plus printed-page 15–16 macro continuations and the assembler output sample (PDF 23–24, 63–64). Source: 75-page PDF, SHA-256 `8e1b9fa4236b9e9155a713a9914649dda9d8d9902c5e8acae311f3be424c78f7`. The original development-system disk was not tested.
+
+| PDF page (printed) | Unit | Kick 5.25 | VICE x64sc 3.9 / PAL |
+|---|---|---|---|
+| 22 (14) | 16-bit increment macro, expanded in test harness | PASS | PASS: $12FF → $1300 → $1301 |
+| 24 (16) | Less-than branch macro, expanded as printed | PASS | **FAIL intended comparison**: below/equal/above $20 yielded branch decisions 0/1/1 rather than 1/0/0 |
+| 24 (16) | Local correction, branch on carry clear | PASS | PASS: same inputs yielded 1/0/0 |
+
+Two distinct original executable fragments tested; one works, one has a tested correction. PDF 14 gives isolated addressing/literal syntax; 61–62 are opcode tables, not executable routines. PDF 23 describes macro naming/storage syntax. PDF 63–64 is an incomplete assembler-output excerpt with missing symbols and continuation; not independently executable. Macro syntax was adapted to Kick or expanded; the original assembler's macro parser was not tested. No source bodies or binaries were uploaded.
