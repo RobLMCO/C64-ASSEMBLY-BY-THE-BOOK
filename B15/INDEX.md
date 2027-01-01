@@ -232,3 +232,27 @@ Source: owner's 629-page PDF, SHA-256 `753ce2f1aa077c3245871cb64f16e15fa4eeab151
 **Batch totals:** 28 original units built; 25 passed the stated fixture checks, 3 failed or contradicted their described behavior. All 3 local corrections built and passed their targeted retests. 54 monitor return breakpoints across original and correction fixtures. These are **not** 28 fully stand-alone BASIC application programs; code fragments with fixture labels and returns are counted separately. Only the behavior described in the evidence column was tested.
 
 **Remaining review:** This is a partial B15 verification, not a complete sweep of all 207 candidate anchors or 146 captions. In particular the machine-specific ROM/vector/interrupt examples, BASIC loaders and their embedded DATA, monitor macro examples, disk and tape routines, hardware-dependent SID examples and other instruction-reference fragments still require individual source confirmation and test design. The earlier candidate page list remains unchanged and is not a list of tested programs. No original source or executable was added to GitHub.
+
+
+## Additional private-source verification — 2027-01-01 (batch 2)
+
+The same verified source PDF and toolchain were used. **14 additional distinct mnemonic units were built and exercised**; Program 12-9 repeats the string-output routine with different string bytes and has a separately verified result but is not counted twice.
+
+| Printed page / PDF page | Unit | Kick build | VICE result |
+|---|---|---|---|
+| 222 / 232 | XOR checksum | PASS | PASS: three fixture bytes XOR to zero with initial accumulator high pointer 60; real BASIC ROM prints decimal 96. |
+| 247 / 257; 366 / 376 (Program 12-9) | Null-terminated string output | PASS | PASS: KERNAL CHROUT printed ABC for fixture, and HELLO for Program 12-9, checked actual screen codes. |
+| 248 / 258 | GETIN keyboard echo | PASS | PASS: fixture keyboard queue AB* printed AB, stopped on asterisk, consumed queue. |
+| 249 / 259 | Convert TI clock to six digits | PASS | PASS: seeded jiffy clock for 07:15:00, actual BASIC ROM produced screen bytes 071500. Explicit absolute-indexed 00FF required rather than automatic zero-page optimization by assembler; this matches the printed source addressing intent. |
+| 252 / 262 (Program 8-1 ML body) | Store FAC1 five-byte format | PASS | PASS: ROM-converted integer 8 stored as 84 00 00 00 00. |
+| 252 / 262 | Compute −10 × X² | PASS | PASS: real BASIC ROM arithmetic and numeric conversion displayed −640 for X=8. |
+| 253 / 263 | Alternate square routine | PASS | PASS: real BASIC ROM arithmetic and conversion produced 64 for X=8. |
+| 255 / 265 | Single-byte pseudorandom recurrence | PASS | **FAIL:** seed 3F, constant 81 produced BD instead of BC for stated 5x+c modulo 256; carry from first addition incorrectly enters second. Separate mathematical recurrence evaluation from seed 0 found repeat period 28 rather than 256 for the printed version. A private carry-clear correction produced BC under VICE and the corrected recurrence independently had period 256. |
+| 255 / 265 | Two-byte pseudorandom recurrence | PASS | PASS: example constant 0381 yields 12FF→1580 and 1234→49B5, matching 257x+c modulo 65536. |
+| 256 / 266 | Integer-to-floating-point conversion | PASS | PASS: actual BASIC ROM conversion and output yielded 4660 for 1234 hexadecimal. |
+| 263 / 273 | RAM CHRGET | PASS | PASS: self-modifying operand at 7A/7B crossed page, skipped space, returned 39 with carry clear and then colon 3A with zero/carry set. |
+| 269 / 279 | CHROUT asterisk hook | PASS | **DISCREPANCY:** real KERNAL CHROUT produced *A (prefix) for A, not A* (suffix) as described; original character preserved. This is the isolated hook body; vector installation and whole BASIC session not tested here. |
+| 367 / 377 (Program 12-10) | Reverse screen characters | PASS | **FAIL / bounded-body test:** isolated machine-loop entry (after ROM argument extraction) reverses four bytes correctly, but count 0 flips byte +255 and count 130 flips only byte +129. The full BASIC SYS parameter path was not successfully exercised. Local unsigned-count and zero-guard correction passed all three body fixtures (zero unchanged, 130 includes first and last). |
+| 418 / 428 | Raster color change with key exit | PASS | PASS: actual VIC-II raster polling reached line 128, returned on injected key state and stored cyan background (low nibble 3); visual split and all frame timing not verified. |
+
+**Cumulative B15:** 42 original distinct test units built and exercised; 36 pass their specified checks and 6 demonstrate defects/discrepancies. Five private correction variants pass target retests. The program-specific duplicated string-output example also ran but is not included in the 42. This batch advances the partial review; remaining complex BASIC applications, additional ROM/vector/interrupt code, disk/tape controls, SID examples, and other instruction-reference fragments still require independent verification. A failed fixture setup was corrected rather than counted as a source defect; one reverse routine test deliberately isolates the inner body after failed full BASIC argument setup, as disclosed above.
