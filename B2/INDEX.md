@@ -68,11 +68,11 @@ PDF extent: 316 pages. Printed-page numbers use the scan pagination offset verif
 | Example 6-18 | 111 | 125 | Kick PASS; VICE fixture PASS |
 | Example 6-19 | 114 | 128 | Kick PASS; VICE fixture PASS |
 | Example 7-1 | 120 | 134 | Instruction/calculation illustration; not standalone |
-| Example 7-2 | 121 | 135 | Location only; verification pending |
-| Example 7-3 | 122 | 136 | Location only; verification pending |
-| Example 7-4 | 123 | 137 | Location only; verification pending |
+| Example 7-2 | 121 | 135 | Kick PASS; VICE fixture PASS |
+| Example 7-3 | 122 | 136 | Kick PASS; VICE fixture PASS |
+| Example 7-4 | 123 | 137 | Kick PASS; VICE fixture PASS |
 | Example 7-5 | 124 | 138 | Location only; verification pending |
-| Example 7-6 | 125 | 139 | Location only; verification pending |
+| Example 7-6 | 125 | 139 | Kick PASS; VICE fixture PASS |
 | Example 7-7 | 126 | 140 | Location only; verification pending |
 | Example 7-8 | 127 | 141 | Kick PASS; VICE fixture PASS |
 | Example 7-9 | 128 | 142 | Kick PASS; VICE FAIL (see below) |
@@ -85,19 +85,19 @@ PDF extent: 316 pages. Printed-page numbers use the scan pagination offset verif
 | Example 8-3 | 137 | 151 | Kick PASS; VICE fixture PASS |
 | Example 8-4 | 137 | 151 | Kick PASS; VICE fixture PASS |
 | Example 8-5 | 139 | 153 | Instruction/calculation illustration; not standalone |
-| Example 8-6 | 140 | 154 | Location only; verification pending |
+| Example 8-6 | 140 | 154 | Kick PASS; VICE fixture PASS |
 | Example 8-7 | 142 | 156 | Instruction/calculation illustration; not standalone |
-| Example 8-8 | 143 | 157 | Location only; verification pending |
-| Example 8-9 | 144 | 158 | Location only; verification pending |
+| Example 8-8 | 143 | 157 | Kick PASS; VICE fixture PASS |
+| Example 8-9 | 144 | 158 | Kick PASS; VICE fixture PASS |
 | Example 8-10 | 144 | 158 | Kick PASS; VICE fixture PASS |
 | Example 8-11 | 145 | 159 | Location only; verification pending |
 | Example 8-12 | 147 | 161 | Kick PASS; VICE fixture PASS |
 | Example 8-13 | 148 | 162 | Kick PASS; VICE fixture PASS |
 | Example 8-14 | 149 | 163 | Location only; verification pending |
 | Example 9-1 | 155 | 169 | Instruction/calculation illustration; not standalone |
-| Example 9-2 | 159 | 173 | Location only; verification pending |
+| Example 9-2 | 159 | 173 | Kick PASS; VICE fixture PASS |
 | Example 9-3 | 163 | 177 | Instruction/calculation illustration; not standalone |
-| Example 9-4 | 166 | 180 | Location only; verification pending |
+| Example 9-4 | 166 | 180 | Kick PASS; VICE fixture PASS |
 | Example 9-5 | 172 | 186 | Location only; verification pending |
 | Example 9-6 | 175 | 189 | Location only; verification pending |
 | Example 10-1 | 186 | 200 | Kick PASS; VICE fixture PASS |
@@ -123,7 +123,7 @@ PDF extent: 316 pages. Printed-page numbers use the scan pagination offset verif
 | Example 11-8 | 222 | 236 | BASIC supporting program; untested |
 | Example 11-9 | 223 | 237 | Kick PASS; VICE fixture PASS |
 | Example 12-1 | 231 | 245 | Location only; verification pending |
-| Example 12-2 | 235 | 249 | Location only; verification pending |
+| Example 12-2 | 235 | 249 | Kick PASS; VICE fixture PASS |
 | Example 12-3 | 236 | 250 | BASIC supporting program; untested |
 | Example 12-4 | 240 | 254 | Location only; verification pending |
 | Example 12-5 | 241 | 255 | Location only; verification pending |
@@ -222,3 +222,22 @@ An additional 25 entry points were built with exact published opcode-byte compar
 | 12-7 | PASS — byte match | PASS | CIA2 timer A underflow chain caused timer B one-shot to stop after ~10,000,340 elapsed emulated cycles including setup/polling; initial test required larger emulator cycle cap. |
 
 Current disposition of all 129 numbered references: 56 tested assembly entry points (55 pass, 1 fail), 3 equivalent references, 22 calculation/instruction illustrations, 13 untested BASIC supporting programs, and 35 other references still pending fixture/assembly evaluation. The calculations/illustrations are not standalone code. No book source or executable binaries added.
+
+## Source-PDF analysis and verification — batch 3 (2027-01-01)
+
+10 more source routines assembled byte-for-byte and passed actual VICE fixture tests, including linked subroutines and the stock C64 KERNAL keyboard/output paths. Synthetic keyboard bytes were placed in the normal keyboard input RAM buffer (GETIN consumed them), not substituted for program logic. **Cumulative: 66/66 byte-matched Kick builds; 65 VICE fixture passes, 1 fail (7-9).**
+
+| Example | Build | VICE | Observation |
+|---|---|---|---|
+| 7-2 | PASS — byte match | PASS | Input $A5 printed binary 10100101 using real KERNAL CHROUT; input storage changed during rotate as expected. |
+| 7-3 | PASS — byte match | PASS | Input $A5 printed A5 and trailing space using actual 6-18 subroutine; returned A=$A5. |
+| 7-4 | PASS — byte match | PASS | Injected actual BASIC/KERNAL keyboard-buffer characters A,5; real 6-19 conversion and KERNAL GETIN/CHROUT returned A=$A5 and echoed both characters. |
+| 7-6 | PASS — byte match | PASS | Injected keyboard hexadecimal 84; actual 7-3/4 and 6-18/19 dependencies printed $84,$42,$21,$10,$08,$04,$02,$01 successively then returned A=0. |
+| 8-6 | PASS — byte match | PASS | Used synthetic zero-page flag-label table; displayed NV-BDIZC as expected, final X=8. |
+| 8-8 | PASS — byte match | PASS | Keyboard buffer entered address $2469 and byte $A5; actual 7-4 dependency stored $A5 at $2469, pointer $2469. |
+| 8-9 | PASS — byte match | PASS | Keyboard address $2000; RAM page filled with $A5; actual 7-3/4 dependencies printed repeated A5 byte values, scrolling screen; loop returned Y=0. End-of-display checked, not individual count trace. |
+| 9-2 | PASS — byte match | PASS | Keyboard buffer address $2469; independent RAM fixture there returned A=$42 via the book's indirect JMP/JSR mechanism; stack returned to original wrapper position. |
+| 9-4 | PASS — byte match | PASS | Actual KERNAL keyboard scan at $EA87; A=$A5, X=$36, Y=$42 preserved, stack balanced. |
+| 12-2 | PASS — byte match | PASS | Default emulated paddle input read $FF at $0002, CIA1 DDRA restored to original $FF. No physical paddle or swept analog fixture. |
+
+Current 129-reference disposition: 66 tested entry points (65 pass, 1 fail), 3 equivalent references, 22 instruction/calculation illustrations, 13 BASIC programs awaiting tokenizer/fixture tests, and 25 other references still pending. The remaining group includes indefinite-loop/interrupt/timer behavior, complex dependencies, physical I/O and keyboard controls. No source binaries or copyrighted code bodies were published.
