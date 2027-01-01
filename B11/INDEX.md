@@ -96,3 +96,21 @@ Initial classification of all 86 indexed candidate page text anchors plus releva
 | 147 | 161 | SPC offset fragment | PASS | PASS | Y=3 became Y=13. |
 
 **Remaining review classifications and scope:** first chapters contain BASIC converters/quizzes and machine-specific examples (11, 17–18, 24–31, 41, 46); these are not counted as native C64 source passes. Additional addressing/control-flow examples and fragments at pp. 61–62, 70, 80, 85–86, 89–94, 97, 100, 103, 107, 124, 139–144, 146, 150–154, 160–161 remain pending; some use PET/Apple/Atari-specific memory maps, placeholder subroutines or unresolved branch targets. In particular the generic use of zero-page addresses 0 and 1 as ordinary counters/pointers must not be assumed safe on the C64 (6510 processor port). The pp. 133–134 Apple and VIC-20 search variants, Atari search code and PET source are not C64 tests. Opcode tables pp. 164–180 and index pp. 239–247 are not runnable listings. BASIC assembler/disassembler and monitor utilities pp. 197, 202, 205–206, 215, 217–218, the Supermon object dump and PET-oriented wedge examples pp. 234–235 remain separate pending tasks. This is not a claim that every unindexed page or longer program has been tested.
+
+## Additional nonmusic instruction-fragment verification (2027-01-01)
+
+The same verified 257-page source was used. Nine additional original instructional fragments were privately assembled in Kick Assembler 5.25 and actually run in PAL VICE x64sc 3.9. Original branch destinations were represented by labels at the same logical boundaries, with the surrounding harness providing an RTS and known memory/register inputs; portable routines were located in safe RAM. These are scoped instruction-level tests, not total program certification.
+
+| PDF page | Unit | Kick / VICE result |
+|---:|---|---|
+| 61 | Alternate count-up wrap, BEQ/JMP | PASS: X wrapped to zero and reached the specified forward branch destination. |
+| 80 | Register transfer | PASS: A, X, and Y all contained decimal 65 at return. |
+| 90 | INX/CPX count-up | PASS: X reached 10. |
+| 90 | Nested delay loop | PASS: X and Y both reached zero after the nested counter sequence. |
+| 94 | Four-page mass copy | PASS: distinct fixture bytes $11/$22/$33/$44 copied to each destination page at checked boundary addresses; guard bytes $7FFF/$8400 unchanged. Tested RAM copy, not PET display hardware. |
+| 141 | STEP 3 count-up to 50 | FAIL stated BASIC equivalence: equality-only termination requires wrapping; actual X ended at 50, but after 102 loop iterations (rather than a 17-iteration range ending when the next value exceeds 50). |
+| 141 | STEP 10 nested count-up | PASS: X reached 50, Y=10. |
+| 142 | VIC/64 key-wait fragment | FAIL: stock no-key value $40 in location 197 gave immediate return with A=$40 because the printed comparison tests $FF. The C64's no-key value is $40 (as correctly described earlier on PDF 91). |
+| 144 | Relocatable unconditional branch idiom | PASS: Y=0 selected the forward path, returned A=5. |
+
+Cumulative B11: **27 original source units attempted, 17 scoped passes, 10 reproduced discrepancies**. Remaining illustrative fragments, BASIC utilities, other computer maps and unindexed source are not certified. No book code bodies or binaries published.
