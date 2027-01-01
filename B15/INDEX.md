@@ -256,3 +256,24 @@ The same verified source PDF and toolchain were used. **14 additional distinct m
 | 418 / 428 | Raster color change with key exit | PASS | PASS: actual VIC-II raster polling reached line 128, returned on injected key state and stored cyan background (low nibble 3); visual split and all frame timing not verified. |
 
 **Cumulative B15:** 42 original distinct test units built and exercised; 36 pass their specified checks and 6 demonstrate defects/discrepancies. Five private correction variants pass target retests. The program-specific duplicated string-output example also ran but is not included in the 42. This batch advances the partial review; remaining complex BASIC applications, additional ROM/vector/interrupt code, disk/tape controls, SID examples, and other instruction-reference fragments still require independent verification. A failed fixture setup was corrected rather than counted as a source defect; one reverse routine test deliberately isolates the inner body after failed full BASIC argument setup, as disclosed above.
+
+
+## Additional private-source object-code verification — 2027-01-01 (batch 3)
+
+The same source PDF SHA-256 was rechecked after download. Eleven new non-music original DATA payloads were visually transcribed, rebuilt byte-exactly using Kick Assembler 5.25 byte directives, compared to their generated PRG load addresses and bytes, and exercised in VICE x64sc 3.9. These are machine-code object payloads; no claim is made that their complete original BASIC loaders were separately run.
+
+| Printed page / PDF page | Program | Build | VICE evidence |
+|---|---|---|---|
+| 257 / 267 | 8-2 ROM RAM | PASS, 42 bytes | PASS: CPU port restored to 37; actual BASIC RAM-under-ROM and KERNAL RAM-under-ROM banks matched all 16,384 corresponding ROM bytes, no missing bytes or mismatches. |
+| 264–265 / 274–275 | 8-6 BASIC wedge | PASS, 52 bytes | PASS: installed JMP C00D at 0073; seeded program-mode `!` followed by colon increased border/background 3/7 → 4/8 and advanced CHRGET to colon. Direct-mode fixture at 0200 produced no further color change and did not swallow command. Full looping BASIC host not exercised. |
+| 267 / 277 | 8-7 LET vector | PASS, 33 bytes | PASS: IGONE vector changed to 033C; seeded token/parameter 13 through actual BASIC ROM parser reached continuation A7EA with background color nibble D and text pointer after the operand. |
+| 268 / 278 | 8-8 hex-expression extension | PASS, 78 bytes | PASS: expression-evaluation vector changed to 0347. Seeded hexadecimal expression 1234 produced the expected normalized FAC1 bytes (4660), returned at colon. |
+| 271 / 281 | 8-9 visual NMI demo | PASS, 11 bytes | PASS: actual CIA2 timer A/B setup and NMI vector caused background nibble to change from 0 to B during a bounded CPU loop; loop returned with stack balanced. Video pattern and exact interrupt cadence not separately tested. |
+| 371 / 381 | 12-13 Change Color RAM | PASS, 24 bytes | PASS: patched documented color immediate to B; every one of 1,024 color RAM nibbles changed to B, all 1,024 corresponding screen bytes unchanged. |
+| 371 / 381 | 12-14 Color RAM Motion | PASS, 26 bytes | PASS: every one of 1,024 color RAM nibbles incremented modulo 16; all 1,024 screen bytes unchanged. Full BASIC delay and animation host not exercised. |
+| 372 / 382 | 12-15 Scroll Down | PASS, 55 bytes | PASS: all 960 defined destination screen bytes and all 960 color nibbles matched prior row; no writes beyond visible screen. |
+| 372 / 382 | 12-16 Scroll Up | PASS, 58 bytes | PASS: all 960 defined destination screen bytes/nibbles matched next row; no writes beyond visible screen. Preserved the redundant printed CLD byte. |
+| 373 / 383 | 12-17 Scroll Right | PASS, 64 bytes | **FAIL:** initial column index 39 spills prior final-column data into subsequent rows before their copies. 24 of 975 defined interior destinations incorrect in both screen and color fixtures; extra write at index 1000. Private correction starts at index 38; retest yielded zero mismatches of 975 in each array and zero out-of-screen changes. |
+| 373 / 383 | 12-18 Scroll Left | PASS, 63 bytes | PASS: all 975 defined interior screen bytes/nibbles matched the following column; no writes beyond visible screen. New edge column excluded as book leaves its contents undefined. |
+
+**Cumulative B15:** 53 original distinct units/payloads built and exercised, 46 pass their specified fixtures, 7 demonstrate defects/discrepancies. Six private correction variants pass their targeted retests. Source 8-5's repeated ROM-copy payload was not counted again. Further review remains for the unverified original hosts, graphics DATA bodies after these examples, original disk/tape controls, other non-music instruction fragments, and pages with incomplete OCR. Music-specific material is excluded. No source bodies or binaries were published.
