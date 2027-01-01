@@ -32,3 +32,21 @@ Scanned the existing PDF text layer on all 269 pages; 4 pages yielded no text (i
 Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+## Source-PDF review and local verification (2027-01-01)
+
+First pass of all 130 candidate page text anchors in the 269-page user-owned PDF (SHA-256 `7a20649e6d72a6c7b7fa19b7abb6baefada695f5ec9a935a6517126e0d1f4136`); related continuation/loader pages followed where needed. Tested nine source units in Kick Assembler 5.25 and PAL VICE x64sc 3.9: **9 assembled, 7 passed the stated fixture, 2 had functional defects**. This is a partial functional verification, not a claim that all code anchors or other programs have passed. Tested source bodies and corrected variants remain local; the index records results only.
+
+| Printed page(s) | PDF page(s) | Source unit | Kick | VICE | Actual result |
+|---|---|---|---|---|---|
+| 28–29 | 38–39 | Absolute memory copy fragment | PASS | PASS | Input screen byte $6A at $0401 was copied to $0402. |
+| 31–32 | 41–42 | Byte addition fragment | PASS | PASS | $FF + $01 yielded $00 with carry set and preserved operands. |
+| 32 | 42 | 24-bit addition fragment | PASS | PASS | $00FFFF + $000001 yielded $010000. |
+| 33 | 43 | 16-bit decrement fragment | PASS | PASS | $0100 minus one became $00FF. |
+| 36 | 46 | Ten-iteration delay fragment | PASS | PASS | X reached zero; the following load executed and routine returned. |
+| 47 | 57 (additional anchor) | Low-nibble mask fragment | PASS | PASS | $AF masked to $0F. |
+| 57–60 | 67–70 | Bitmap modes, text restore and memory wipe | PASS | FAIL transition | Normal bitmap from text mode selected bank/pointers and cleared tested bitmap locations, preserved boundary guards, wrote $27 screen color. Multicolor then set D016 bit 4, wrote $03 color RAM. Returning directly through normal-bitmap entry left D016 bit 4 set; thus normal mode does not reliably replace multicolor mode. Text restore did clear bitmap/multicolor and reset pointer. |
+| 63–68 | 73–78 | Plot/unplot routine at $C0B8 | PASS | PASS | (0,0) and (7,0) combined into $81 at $6000; (319,199) set bit 0 at $7F3F, then unplot cleared it. Multicolor x=1 with color 2 changed $FF to $EF, preserving neighboring pixels. Header decimal address 49366 appears inconsistent with $C0B8 (49336); the later BASIC SYS correctly uses 49336. |
+| 82–84 | 92–94 | Rectangle fill linked to plot | PASS | FAIL cross-page | Small rectangle x=1..3, y=2..3 produced $70/$70 as intended. x=250..260 stopped after first pixel ($60F8=$20; $6100=$00). Printed 16-bit comparison subtracts high byte before low byte. Reversing subtraction order in a local corrected version produced $60F8=$3F, $6100=$F8, and final X=261, as intended. |
+
+**Remaining candidate groups** (not executed): interpreter/CHRGET and extension routines pp. 14, 18–24, 30; draw-line package pp. 81–91; raster/16-sprite/split-screen interrupt programs pp. 104–113; sketchpad/joystick cursor code pp. 117–130; SID program and BASIC music examples pp. 131–146; file/DOS examples pp. 157, 166–192; printer examples pp. 205–216. The mixed-mode listing shows origin $C512 at p. 112 but loader begins at decimal 50468 ($C524) at p. 113, requiring reconciliation before integration. BASIC loader pp. 239–249 duplicate compiled graphics package portions and must not be counted as new independent routines. Remaining addressing/opcode examples pp. 44, 47, 52–54 and 250–256 and DOS error table p. 218 are references or partial instructional fragments, not verified standalone programs. BASIC graphics examples pp. 64–65 and 95–100 remain outside native assembly tests. Full physical display, keyboard, disk, printer and sound tests remain pending.
