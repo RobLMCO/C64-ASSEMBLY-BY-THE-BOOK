@@ -107,3 +107,22 @@ Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4
 | [B3_CH8_PG129_DEMO_BIT_FIELDS.asm](B3_CH8_PG129_DEMO_BIT_FIELDS.asm) | PASS | PASS | $C100/$C101 = $0A/$0B from input $AB. |
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+## Source-page execution review (2027-01-01; batch 1)
+
+The owner's 344-page scan was retrieved (SHA-256 `1ddd207f3b3119c584996bcc78ccbd4dd7e818d878e2f9a0fe67c8d7c71f5714`). The first 24 indexed physical-page candidates were OCR-examined, including the continuation on PDF 120. Ten distinct code units/variants were locally translated and assembled with Kick Assembler 5.25, then run with VICE x64sc 3.9 (PAL stock C64 ROM). The monitor invoked each routine at $8000 with an independent caller and inspected actual memory/registers at return. Assembler-specific directives, labels, and line numbers were normalized. Code bodies and generated binaries are not posted here.
+
+| Source routine | Printed/PDF page(s) | Kick | VICE | Observed outcome |
+|---|---|---|---|---|
+| HI.TEST | 8 / 22 | PASS | PASS | Real KERNAL output produced screen codes $08/$09. |
+| ADDNRS (Merlin and Commodore copies) | 49, 57–58, 61–62 / 63, 71–72, 75–76 | PASS | PASS | 2+2 stored $04 in $02A7. Repeated listings count once. |
+| PRINTIT | 77 / 91 | PASS | PASS | KERNAL output produced screen code $18. |
+| ADDNRS zero-page variant | 93 / 107 | PASS | PASS | $FB=$04. |
+| ADD8BIT error checking | 96–97 / 110–111 | PASS | PASS | 10+20 -> $1E, error=0; 255+1 set error=1 and preserved destination sentinel. |
+| DATMOV | 98 / 112 | PASS | PASS | All 24 source bytes including CR copied to $02A7; guard $02BF unchanged. |
+| STACKADD | 105–106 / 119–120 | PASS | PASS | $FD=$31, $FE=$54 (49 and 35+49); returned with balanced stack. |
+| QUEST | 110 / 124 | PASS | PASS | All 23 screen-code bytes matched source phrase; X=$17. |
+| BRANCHIT | 115 / 129 | PASS | PASS | Input 10 -> X=$0F; input $FF -> X remains $77 with carry set. |
+| BRANCHIT long-branch example | 117 / 131 | PASS | PASS, fixture | Input 10 followed local path; $FF followed far-jump path to independent sentinel routine. The book explicitly leaves the jump destination open. |
+
+Page disposition: PDF 41, 44–46 are BASIC conversions/PEEK/POKE examples, not 6510 assembly. PDF 109 repeats the absolute-address ADDNRS routine. PDF 99 and 102 contain the USR machine-code example and its BASIC caller, pending integration testing. PDF 133–134 contain the RESPONSE extension, pending translation/testing. Physical candidates from PDF 138 onward remain pending, and all other pages may contain additional examples not caught by OCR. These ten passes apply to the reviewed units only; this is not yet a complete book verification.
