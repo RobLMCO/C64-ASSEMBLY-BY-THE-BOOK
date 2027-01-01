@@ -42,3 +42,7 @@ Reviewed all three indexed candidate pages (PDF 9, 10 and 16), plus adjacent pag
 | 17 / 15 | Pointer increment / KERNAL CHROUT: PASS | The complete continuation listed here was assembled. A pointer initialized to $51FF advanced to $5200, read character $41, and the actual ROM CHROUT placed its screen code $01 at $04F0; returned to caller. |
 
 **Summary:** four distinct units examined; three assembled and passed their stated functional checks, one original source failed assembly; the partially corrected SAVE build passed parameter-level testing only, and a second incorrect KERNAL call address was identified. Remaining syntax examples are not independently executable. The proprietary assembler/disassembler utility itself was not tested.
+
+### SAVE follow-up (2027-01-01)
+
+Actual ROM readback in VICE confirms $FFD8 jumps to $F5DD (SAVE) and $FFDB to $F6E4 (SETTIM). Corrected both printed defects locally: the missing X index and the wrong KERNAL entry. A controlled disk variant retained the routine logic, changing only the device to 8 and range to the synthetic five-byte fixture $5000–$5004. Kick Assembler 5.25 assembled it; VICE x64sc 3.9 executed the real KERNAL SAVE with carry clear. The disposable 1541 D64 file was then independently extracted and contained the correct two-byte load address $5000 followed by all five fixture bytes. **Corrected disk variant PASS; original printed routine remains FAIL.** Source device 1 tape transport was not tested. No new unit counted and no corrected listing or binary published.
