@@ -66,7 +66,7 @@ The B6 procedure has now been applied to all 23 other reference-title indexes wi
 | [B9](./B9/INDEX.md) | 5 | 4 | 1 | 0 | Includes actual 1541 file output; cursor-coordinate defect corrected; tape loader pending. |
 | [B10](./B10/INDEX.md) | 2 | 2 | 0 | 0 | Two tutorial variants; cartridge monitor/ROM not tested. |
 | [B11](./B11/INDEX.md) | 18 | 10 | 8 | 0 | 86 anchors classified; C64/portable 6502 mnemonic and DATA units; other computers and larger utilities separate. |
-| [B12](./B12/INDEX.md) | 25 | 19 | 6 | 0 | Additional KERNAL, printer/serial and 1541 checks; cassette setup failures; raw serial and physical devices pending. |
+| [B12](./B12/INDEX.md) | 25 | 19 | 6 | 0 | Additional KERNAL, keyboard/serial and 1541 checks; cassette setup failures; raw serial, printer and physical devices pending. |
 | [B13](./B13/INDEX.md) | 7 | 6 | 1 | 0 | All seven identified units bounded-tested; live raster IRQ passes, token-hook restoration defect locally corrected. |
 | [B14](./B14/INDEX.md) | 12 | 9 | 3 | 0 | Live raster/16-sprite IRQ and printer tests; original-address printer passes, relocation claim fails; longer graphics/CHRGET pending. |
 | [B15](./B15/INDEX.md) | 53 | 46 | 7 | 0 | Exact new ROM copy and scroll payloads; scroll-right defect corrected; remaining nonmusic source candidates and hosts. |
