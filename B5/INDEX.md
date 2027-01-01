@@ -105,3 +105,22 @@ Four further nonmusic C-24 BOGHOP source fragments were privately assembled with
 All four units returned normally through a supplied harness. Symbols were mapped to independent RAM fixtures, and the intended VIC-II destinations were retained. Full original C-24 compilation and integrated game execution are not claimed; the original game includes sound routines, asset/data dependencies and macro translations, and further nonmusic logic and remaining library helpers require separate review.
 
 Cumulative B5: **30 original distinct native units/variants attempted; 29 scoped passes, one defect**, with the earlier local correction recorded separately. No book-derived source bodies, graphics or binaries published.
+
+
+## Source-page execution review (2027-01-01; batch 5)
+
+Nine additional distinct C-1 library macros were expanded privately from the original printed instructions and assembled using Kick Assembler 5.25. Actual stock PAL VICE x64sc 3.9 ran 19 independent fixtures through a callable harness, with memory readback after return.
+
+| PDF / printed page | Unit | Result |
+|---|---|---|
+| 133 / 123 | HINC | PASS: indexed low byte $FF→$00, selected high-coordinate bit set ($80→$84); ordinary $32→$33 preserved high bits. No assertion for invalid out-of-range sprite coordinates. |
+| 133 / 123 | HDEC | PASS: low byte $00→$FF toggled selected high bit in both directions; ordinary $32→$31 preserved high bits. |
+| 133–134 / 123–124 | UNPACK | PASS: selected high-coordinate bit extracted as 1 or 0, and unindexed low byte retained. |
+| 134 / 124 | PUNPCK | PASS: equivalent high bit and indexed low-byte extraction. |
+| 134 / 124 | SMNPC | PASS: packed 9-bit coordinate halved from $1AB→$D5 and $0AA→$55. |
+| 134 / 124 | SMNPCX | PASS: indexed variant yielded the same two bounded coordinate results. |
+| 136 / 126 | DBNE | PASS: initial X=1 did not branch after decrement, X=2 branched. |
+| 136 / 126 | DJNE | PASS: same zero/nonzero decision through the long-jump variant. |
+| 136 / 126 | DBPL | PASS: decrement of X=0 did not branch, X=1 branched on resulting zero. |
+
+All nine units passed the stated scoped tests. These are original macro expansions, not verification of the historical assembler's macro parser, and no source or binary is published. Cumulative B5: **39 native test units, 38 scoped passes, one defect.**
