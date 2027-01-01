@@ -46,3 +46,16 @@ Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4
 | [B5_CH7_PG33_DEMO_RASTER.asm](B5_CH7_PG33_DEMO_RASTER.asm) | PASS | PASS | PAL VIC-II monitor trace: border write $06 at raster $60 cycle $12, restoration to color $0E at raster $61 cycle $10 (61 cycles later; readback $FE). Returned at raster $61 cycle $16. Actual raster timing checked; no screenshot/physical display comparison. |
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+## Source-page execution review (2027-01-01; batch 1)
+
+The 276-page source PDF was retrieved from the owner's library. Appendix C contains libraries/macros, assembled source, BASIC utilities, and binary listings. Binary dumps are not source listings and are not counted as assembled; the C-1/C-2 libraries and C-3 interrupt example were inspected for dependencies, but are not independently executable without macro translation. C-26 is a storage-definition dependency, C-27 includes graphics data, and C-29 is a lookup data file. These dependencies were not claimed as individually verified.
+
+Two isolated 6510 code listings were transcribed locally from their page images, translated to Kick Assembler 5.25 syntax, then exercised in VICE x64sc 3.9 (PAL). The test fixtures allocated scratch variables and generated standard C64 bitmap addressing tables (not the proprietary C-29 binary); actual byte effects and return-to-caller were inspected. Source listings and binaries are not distributed.
+
+| Listing | Printed/PDF page | Kick | VICE | Observation |
+|---|---|---|---|---|
+| C-28 XXPLOT | 247–248 / 257–258 | PASS | PASS, fixture | At sprite coordinate X/2=14, Y=50, color 2 and bitmap base $4000, byte $55 became $5D then returned to $55 after repeating the call; adjacent $4001 stayed $A5. At adjusted Y=199 the routine rejected the coordinate; last-row target $5E07 remained $A5. Note: the printed routine uses unadjusted X/2's low two bits for the mask, even though its byte-address calculation subtracts 14. This produces the third 2-bit field at that coordinate, not the first; the game's intended alignment was not tested. |
+| C-31 OOPLOT | 252–253 / 262–263 | PASS | PASS, fixture | At X/2=0, Y=0, color 2: byte $55 became $95; repeating left it $95; adjacent $4001 unchanged. At Y=199 the routine rejected the coordinate and $5E07 was unchanged. |
+
+Both routines use a strict Y < 199 bound as printed, excluding logical bitmap row 199. This observation is not a verified defect in the full game. Full-game integration, BASIC utilities, original macro libraries, and remaining assembly source listings are pending. No original game binaries, graphics or audio assets were reproduced.
