@@ -126,3 +126,43 @@ The owner's 344-page scan was retrieved (SHA-256 `1ddd207f3b3119c584996bcc78ccbd
 | BRANCHIT long-branch example | 117 / 131 | PASS | PASS, fixture | Input 10 followed local path; $FF followed far-jump path to independent sentinel routine. The book explicitly leaves the jump destination open. |
 
 Page disposition: PDF 41, 44–46 are BASIC conversions/PEEK/POKE examples, not 6510 assembly. PDF 109 repeats the absolute-address ADDNRS routine. PDF 99 and 102 contain the USR machine-code example and its BASIC caller, pending integration testing. PDF 133–134 contain the RESPONSE extension, pending translation/testing. Physical candidates from PDF 138 onward remain pending, and all other pages may contain additional examples not caught by OCR. These ten passes apply to the reviewed units only; this is not yet a complete book verification.
+
+## Source-page execution review (2027-01-01; batch 2)
+
+All 69 indexed PDF anchors have now been OCR-examined (not all page images or all unindexed source pages). This batch adds 21 distinct original code units/variants, including isolated examples requiring an independent harness. All 21 assembled in Kick Assembler 5.25 and ran in VICE x64sc 3.9. Fifteen passed their stated checks, four failed stated behavior, and two had limited/mixed results. Local corrections to both multiply byte-order defects were separately assembled and tested; they are not counted as original listings.
+
+| Source unit | PDF page(s) | Kick | VICE result and actual evidence |
+|---|---|---|---|
+| USRX | 99 | PASS | PASS, real BASIC ROM vectors. Inputs 10, 255, 32762 yielded 15, 260, 32767 after float/integer conversion via ADRAY vectors. Independent monitor harness, not interactive BASIC caller on p102. |
+| RESPONSE | 133–134 | PASS | PASS; stored/printed the correct 23-character response via real KERNAL CHROUT; terminated at CR. |
+| RESPONSE Merlin variant | 311 and continuation | PASS | PASS; its 24-byte buffer variant reproduced 23-character screen output and returned at CR. |
+| ASL doubling | 145 | PASS | PASS, fragment; $40 -> $80 in $FB. Harness supplied return because source has no RTS. |
+| LSR division | 145–146 | PASS | PASS, fragment; 6 -> 3, carry clear. Harness supplied return. |
+| ODDTEST | 146–147 | PASS | PASS; odd 7 gives 3 and flag 1; changed input 6 gives 3 and flag 0. |
+| PACKDATA | 151–152 | PASS | PASS; $FB/$FC/$FD=$04/$06/$46. The prose's reference to $FC as packed destination is inconsistent with code and actual result. |
+| UNPACKIT | 153 | PASS | PASS; $FF -> low/high $0F/$0F; $A5 -> $05/$0A. |
+| BIT example | 154 | PASS | PASS, fragment; branch decision verified for bit 0 set/clear using independent NOGOOD sentinel. |
+| ADDNCARRY | 158 | PASS | PASS; $8D+$FF -> low $8C, carry set. |
+| ADDNCARRY2 | 159 | PASS | PASS; $FB/$FC=$8C/$01. |
+| ADD16 | 160 | PASS | PASS; $00FF+1 -> $0100; $FFFF+1 -> zero, carry set. |
+| SUB16 | 161 | PASS | PASS; $0100-1 -> $00FF; 0-1 -> $FFFF with carry clear. |
+| MULT16 | 162–163 | PASS | FAIL; 250×2 yielded bytes $01/$F4 at declared low/high destinations $02A8/$02A9, i.e. reversed result. Local correction of low/high destinations gave $F4/$01. |
+| MULT16B | 164–165 | PASS | FAIL; 10×10 yielded $00/$64 in declared low/high $FD/$FE. Local destination correction gave $64/$00. |
+| DIV8/16 | 166 | PASS | LIMITED: printed 540÷5 -> quotient $6C, remainder 0; but 1024÷2 gave $FF, remainder $02 rather than 512, remainder 0. One-byte quotient cannot represent all advertised 16-bit divisions. |
+| Address modification fragment | 227 | PASS | PASS; operand advances $02A7 -> $02A8 -> $02A9; $02FF -> $0300 proved carry into high operand byte. |
+| Graphics block-fill subroutine | 243–244, repeated 261 | PASS | PASS, relocated variable fixture; 259-byte fill to $4000–$4102, adjacent sentinels intact; partial-only and zero-length tested. Not whole graphics program. |
+| Graphics MULT16 subroutine | 244, repeated 261–262 | PASS | LIMITED, relocated variable fixture; 16×17 and 256×2 resulted in $0110 and $0200 in MPRL/MPRH while PRODL/H remained zero. Graphics caller contract and full integration require further review. |
+| SID volume mask fragment | 279 | PASS | FAIL, real SID I/O fixture; initial writes $A5 and $55 both resulted in accumulator $0F, not $AF or $5F. SID $D418 is write-only; reading it cannot reliably preserve filter bits. Source did not include a RAM shadow. |
+| MULT16 Appendix B Merlin variant | 315 | PASS | FAIL; source explicitly reads address $0250, not immediate 250 (image checked). Changing $0250 from 7 to 250 gave reversed results $00/$0E and $01/$F4, respectively. Both input mechanism and byte order differ from the intended worked example. |
+
+### Remaining candidate page groups
+
+- 138, 141: NAME GAME interaction listing/description; complete program and keyboard input not yet tested.
+- 200, 204, 207–208: BASIC graphics/joystick/bitmap examples, not assembly units.
+- 219, 221: BLACKBOARD bitmap plotting program; 223–225 SKETCHER extension. Neither whole program yet assembled or tested.
+- 236–238, 241: character-set copying and custom-character alteration programs; whole programs pending.
+- 244, 251 and 261, 265, 267, 269: large graphics/headline/sprite program sections; isolated block-fill and multiply tests above do not verify full programs, plotting, sprites or graphics display.
+- 286–287, 290: MUSIC.S interrupt, keyboard and note-timing program; not yet tested as a full program.
+- 309–311 and 315: Appendix B variants/repetitions. ADD8BIT, DATMOV and QUEST were tested from their earlier copies, RESPONSE alternate was tested separately, MULT16 variant tested above. 321: graphics routine continuation; full integration still pending.
+
+Cumulative B3 source verification: **31 distinct original units/variants or isolated fragments assembled and executed, 25 pass, 4 fail, 2 limited**; two local multiply corrections pass in addition. Candidate-page OCR coverage is complete but executable-program integration testing remains incomplete. No original code or binaries are posted.
