@@ -76,3 +76,17 @@ Source PDF SHA-256: `b5cc965e740522cbc98b6df07a596f9f3396988d2abe5f65ccf8a545ac1
 | C-10 PDF 160 | ASCBIN screen-code hex converter fragment | PASS | PASS: input screen codes $30/$39/$01/$06 yielded 0/9/10/15; not a test of the whole sound editor. |
 
 Batch 2: 19 distinct original assembly test units (one complete interrupt program, 17 macro units, one editor fragment), 19 assembled, 18 passed stated functional checks, one verified defect and tested correction. C-1/C-2 library translation was sufficient for C-3 but the entire library is not certified. The original full C-5 and C-10 sound programs and C-24 game remain pending integration; dependencies and non-source binary listings are not counted as tested. No copyrighted program bodies, graphics, audio or original binaries were committed.
+
+## Source-page execution review (2027-01-01; batch 3)
+
+Five additional bounded units from the larger application listings were privately assembled (Kick 5.25) and tested (VICE x64sc 3.9 PAL). All passed their stated fixtures:
+
+| Listing / PDF page | Unit | Functional observation |
+|---|---|---|
+| C-5 / 148 (printed 138) | Screen-message print helper, including C-1 FILBYT | Fixture screen codes 1,2,3 placed at $0590–$0592, remainder of 40-column row filled with spaces; adjacent guard bytes $058F/$05B8 remained $A5. This is a text-display test, not a sound/demo execution. |
+| C-24 / 242 (printed 232) | UP movement helper | With increment 2, Y=$70 → $6E; Y=$69 unchanged at lower boundary. |
+| C-24 / 242 | DN movement helper | Y=$E5 → $E7; Y=$E6 unchanged at upper boundary. |
+| C-24 / 242 | LT movement helper | X=$12 → $10; X=$0F unchanged at lower boundary. |
+| C-24 / 242 | RT movement helper | X=$A6 → $A8; X=$A7 unchanged at upper boundary. |
+
+The C-24 tests use synthetic position arrays and the printed boundary checks, not an integrated game simulation. They do not certify movement with invalid input or game-level behavior. C-5/C-10/C-24 full application integration and remaining library routines are still pending. Across batches 1–3, 26 original assembly units (including fragments/macros) were assembled and actually tested: 25 passed, one defect was reproduced and locally corrected. Binary dumps, data files and BASIC utilities are not counted as assembled. Source bodies and binaries remain private.
