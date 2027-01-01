@@ -292,3 +292,7 @@ The privately supplied 629-page source PDF checksum was reconfirmed. Three addit
 The vertical motion check is an interior-copy fixture, not visual certification. The horizontal and joystick corrections were independently checked, but are not new original units. The IRQ polling payload was additionally packaged into a byte-checked PRG; asynchronous runtime test did not complete and is not included in these counts or characterized as a source defect.
 
 **Cumulative B15:** 56 original distinct units/payloads built and functionally exercised; 47 scoped passes, 9 defects/discrepancies. Two further correction variants passed targeted tests. No source bodies or binaries were published.
+
+### Additional smooth scroll payload check
+
+Program 12-22, printed page 382 / PDF 392: **PASS**. Original 62 DATA bytes packaged byte-exactly with Kick 5.25. In actual PAL VICE 3.9, nonzero vertical scroll low bits 5 decremented to 4 at raster line 255; zero low bits wrapped to 7 and the first row became the exact preceding second-row fixture (40 sequential bytes). Both invocations returned. Color RAM and visual scrolling cadence were not checked. The original BASIC loop was not run. This raises cumulative B15 counts to **57 machine-code units, 48 scoped passes, 9 discrepancies**.
