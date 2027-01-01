@@ -90,3 +90,18 @@ Five additional bounded units from the larger application listings were privatel
 | C-24 / 242 | RT movement helper | X=$A6 → $A8; X=$A7 unchanged at upper boundary. |
 
 The C-24 tests use synthetic position arrays and the printed boundary checks, not an integrated game simulation. They do not certify movement with invalid input or game-level behavior. C-5/C-10/C-24 full application integration and remaining library routines are still pending. Across batches 1–3, 26 original assembly units (including fragments/macros) were assembled and actually tested: 25 passed, one defect was reproduced and locally corrected. Binary dumps, data files and BASIC utilities are not counted as assembled. Source bodies and binaries remain private.
+
+## Source-page execution review (2027-01-01; batch 4)
+
+Four further nonmusic C-24 BOGHOP source fragments were privately assembled with Kick Assembler 5.25, executed with actual stock PAL VICE x64sc 3.9, and checked against synthetic input fixtures. All passed their scoped checks; original game assets and sound routines were not included.
+
+| PDF / printed page | Unit | Observed actual result |
+|---|---|---|
+| 239 / 229 | Eight-sprite coordinate/pointer shadow loop | PASS: all 16 VIC-II XY register bytes matched the input arrays (horizontal coordinates doubled), all eight screen sprite pointer bytes matched, and high-X mask was $78 for four expected sprites. |
+| 239 / 229 | Alternate-frame player sprite multiplex | PASS: active odd-frame fixture loaded pointer $1C, coordinates $0A/$97 and preserved unrelated high-X bits ($FE → $FF); even-frame and inactive cases preserved both coordinate bytes and pointer. |
+| 238 / 228 | Player sprite projectile initialization fragment | PASS: game-state flag changed $A0 → $A1, position offset from synthetic $80/$90 became $85/$97, and motion value was $08. The subsequent sound-control code was excluded. |
+| 240–241 / 230–231 | Seven-entry explosion-countdown and live-mask loop | PASS: counters $00/$01/$02/$01/$00/$FF/$01 became $00/$00/$01/$00/$00/$FE/$00; corresponding three live-mask bits cleared ($FF → $B5), eighth guard counter $A5 unchanged. |
+
+All four units returned normally through a supplied harness. Symbols were mapped to independent RAM fixtures, and the intended VIC-II destinations were retained. Full original C-24 compilation and integrated game execution are not claimed; the original game includes sound routines, asset/data dependencies and macro translations, and further nonmusic logic and remaining library helpers require separate review.
+
+Cumulative B5: **30 original distinct native units/variants attempted; 29 scoped passes, one defect**, with the earlier local correction recorded separately. No book-derived source bodies, graphics or binaries published.
