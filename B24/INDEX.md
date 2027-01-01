@@ -110,3 +110,19 @@ Two distinct editions of the same user guide: original US edition (second printi
 Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+## Source-page classification (2027-01-01)
+
+Verified sources: 1982 Commodore 64 User's Guide, 176 PDF pages, SHA-256 `90596dbd0474e8bfdac74bfdd83186391ef7661c043383192017d46e54819e18`; 1984 UK User Manual, 199 PDF pages, SHA-256 `9760338a78cf69476226dbeb8a376ea99467446dc292be0352a90f21712f913c`. Reviewed all 53 indexed non-music candidate pages from the text layer, using mnemonic/operand screening and inspection of the statements. All contain BASIC V2 examples/reference, data or explanations rather than standalone 6510 source.
+
+| Edition | PDF pages | Disposition |
+|---|---|---|
+| 1982 | 51, 52, 54, 55, 59, 60 | BASIC animation, input, conversion and guessing game |
+| 1982 | 65, 66, 72, 78, 80, 81, 85 | BASIC screen color, sprites, POKE/graphics and bit reference |
+| 1982 | 101, 106, 107, 116, 117, 125, 127, 129 | BASIC data/arrays, simulation, cassette/file I/O and command examples |
+| 1984 | 51, 56–60, 62, 64, 65 | BASIC loops, animation, input, random values and guessing game |
+| 1984 | 72–74, 78, 84, 88, 92, 93 | BASIC color/graphics, bit/data reference and sprites |
+| 1984 | 113–120, 123 | BASIC DATA/READ, arrays, simulation and survey |
+| 1984 | 144–146, 185, 188, 189 | BASIC control statements, printing and device/file I/O |
+
+**Kick Assembler / VICE assembly test: N/A (0 eligible 6510 units in the 53 reviewed anchors).** BASIC examples may be separately tokenized and exercised in VICE's BASIC interpreter, but are not assembly listings. No BASIC execution or validation of the noncandidate textless pages identified above is claimed. Music examples remain excluded.
