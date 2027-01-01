@@ -154,3 +154,40 @@ Chapter 3 and indexed chapter 4 source examples were examined, including the pri
 | 4.15a | 83 | PASS | PASS | Quotient $0F, remainder $01 (31÷2). |
 
 Source observations: chapter 3's discussion assumes a 2 MHz CPU for delay conversions; the real PAL C64 runs at approximately 0.985 MHz, so printed wall-time estimates are not applicable. The delays and final screen states were verified, but visual animation timing was not. Chapter 5 onward remains pending, and unindexed chapter 4 examples (e.g., 4.7/4.8) have not yet been tested. Original code bodies and generated builds remain private.
+
+## Source-page execution review (2027-01-01; batch 3)
+
+Additional printed chapter 4 examples and chapter 5–7 programs were reviewed and tested privately with Kick Assembler 5.25 and VICE x64sc 3.9 PAL. Numeric branch values were normalized into equivalent symbolic branches. Machine-byte examples were emitted unchanged as data and exercised in the emulator. All return tests used an independent caller sentinel at the original $033C origin; KERNAL keyboard fixtures were preloaded into its real queue. No original listing or build is published. This batch counts 23 original units/printed variants attempted (one machine-byte/assembly pair produces identical bytes); 22 built and passed the described functional or intended diagnostic checks; one failed as printed. A local correction to that failure was independently verified.
+
+| Program | PDF page(s) | Kick | VICE observation |
+|---|---|---|---|
+| 4.7 (additional) | 69 | PASS | $0400=$03, color 1; decimal flag cleared on return. |
+| 4.8 (additional) | 69 | PASS | BCD 6+6=$12, color 1; decimal flag cleared on return. |
+| 5.2 (additional) | 86–87 | PASS | First 160 screen cells $5A/color 1, next 120 $53/color 0. |
+| 5.3 | 88 | PASS | Screen $0E/$7C, color 2; memory result $0E7C = 3708. |
+| 5.4 | 89 | FAIL as printed | Undefined labels MPB and RESLAB confirmed visually; correcting spelling alone produces a code/data overlap at original $033C origin (code extends through $0388; variable at $0384), no return before cycle limit. Relocating five variable addresses outside code locally produced $FE01 (65025) on screen and returned. |
+| 6.1 | 99 | PASS, byte emission | All 256 screen bytes $5A and color nibble 1. |
+| 6.1a (additional) | 100 | PASS | Assembles to exactly the same bytes as 6.1; same 256-cell result. |
+| 6.2 | 100 | N/A | BASIC SYS driver, not a standalone 6510 unit; machine target 6.1 verified above. No BASIC-driver execution claimed. |
+| 6.3 | 101 | N/A | BASIC DATA loader contains same 17 machine bytes as 6.1; those bytes independently emitted/executed above. BASIC loader itself not run. |
+| 6.5 | 103 | PASS, byte emission | All 240 screen bytes filled in 80-byte blocks with $4D/$4E/$4D and color nibble 9. |
+| 6.6 | 111 | PASS | Returned X=$F0, Y=$FF, border/background nibbles 1/0. Source initializes X only once, so this is not a full 16×16 color-combination traversal. |
+| 6.7 (additional) | 111 | PASS | Real ROM jiffy clock and 225 delayed color combinations; X=Y=0, final border/background 1/1, returned. |
+| 6.8 | 112 | PASS | 200 screen bytes $A0 and color nibble 8. |
+| 6.9 | 113 | PASS | Real jiffy delay completed; 200 screen bytes $A0, final color nibble 15, loop count $10. |
+| 7.1 | 116 | PASS | Actual CHROUT and direct screen output both $2A at $0400 and $05F4; direct white color. |
+| 7.2 | 117 | PASS | Yellow asterisk at $0568 from actual KERNAL PLOT/CHROUT. |
+| 7.2a | 117 | N/A, patch | Changes cursor column, integrated into 7.3 below. |
+| 7.3 | 117 | PASS | Yellow asterisk at $0579. |
+| 7.3a | 118 | N/A, patch | Integrated into 7.3b below. |
+| 7.3b | 118 | PASS | Four yellow asterisks at $0579–$057C, next cell blank. |
+| 7.4 | 118 | PASS | Actual GETIN consumed fixture $41 and CHROUT displayed screen code 1. |
+| 7.5 | 119 | PASS | Actual CHRIN consumed fixture A+RETURN, returned A=$41 and echoed A. |
+| 7.6 | 120 | PASS | AB,C fixture displayed AB, then returned with C left queued. |
+| 7.8 | 120 | PASS | Intended failing-loop demonstration confirmed: returns after only one char due to GETIN changing X; not a correct four-character reader. |
+| 7.9 | 121 | PASS | Cursor fixture between diagnostics; screen $01/$02/$01 confirms X=1 both before/after CHROUT, demonstrating GETIN clobber. |
+| 7.10 (additional) | 121 | PASS | Preserves X in RAM; accepts and prints ABCD, leaves E queued. |
+| 7.11 | 122 | N/A, fragment | Stacked return-address explanation excerpted from 7.10, not independent callable listing. |
+| 7.12 | 124 | PASS | Preserves X on stack; accepts/prints ABCD, leaves E queued; stack balanced on return. |
+
+The Dr. Watson assembler/monitor's original cassette UI, visual color timing and BASIC wrappers were not certified. Chapter 8 remains under review and its existing locator-only status must not be interpreted as a pass.
