@@ -44,3 +44,15 @@ Reviewed all 20 indexed candidate pages in the 292-page PDF (SHA-256 `879aa5ea7a
 | 150–151 | 164–165 | Mixed graphics modes/IRQ (BASIC DATA) | Pending | Pending | Requires raster-interrupt setup and visual fixture. |
 
 **Other indexed pages:** 28, 34, 67–68, 71, 96, 143, 145, 148, 155, 158 and 214 contain BASIC examples rather than standalone 6510 mnemonic assembly; none are marked as assembled. The page 151 BASIC portion is likewise separate from its raster-wait fragment. The four passing units are not a claim that every machine-code example elsewhere in the book has been tested.
+
+## Continued source verification (2027-01-01)
+
+The three previously pending DATA-encoded routines were packaged from the visually checked, user-owned source bytes in Kick Assembler 5.25 and executed in PAL VICE x64sc 3.9. This completes bounded functional checks for all seven identified machine-code units in the 20 candidate anchors: seven built, six passed, one failed its stated objective. These DATA packages are object-byte reproductions for local testing, not new mnemonic source listings; no source bodies or binaries are published.
+
+| Printed pages | PDF pages | Source unit | Build | VICE | Actual observation/limit |
+|---|---|---|---|---|---|
+| 60–61 | 74–75 | 64word keyboard-token hook | PASS (212 bytes; four documented relocation offsets applied for $C000 base) | FAIL toggle-off | Stock keyboard setup vector $028F/$0290 = $EB48; first toggle installed $C020. Direct shifted-A fixture reached the stock routine with six queued bytes (delete plus five expected keyword characters). Second toggle incorrectly set vector $48DC, instead of restoring $EB48. The two printed restore constants were checked against the scan; a local corrected fixture restored $EB48 exactly. Physical keys and full BASIC loader not exercised. |
+| 138–139 | 152–153 | Raster color chart polling loop | PASS (37 exact DATA bytes) | PASS bounded | Actual VIC-II raster lines 90, 98 and 106 produced successive background colors 1, 2 and 3, with X counting 15, 14, 13. The routine is an intended continuous display loop, not a subroutine return; the accompanying BASIC chart artwork was not run. |
+| 150–151 | 164–165 | Three-region raster interrupt routine | PASS (127 exact DATA bytes) | PASS bounded | Hardware IRQ installed vector $C032, preserving prior $EA31 in its workspace. Actual IRQ execution cycled X=2,1,0,2 at raster lines 50,130,172,50; next compare values loaded were 129,170,49,129; VIC bitmap/text/multicolor bits and background values transitioned as expected. This checks the live raster interrupt and registers, not a pixel-by-pixel comparison of the BASIC graphics demo. |
+
+Earlier pending rows above are superseded by these concrete results. BASIC-only examples, and potentially unindexed references elsewhere in the book, remain outside this assembly-specific batch.
