@@ -94,3 +94,26 @@ Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4
 | [B4_CH4_DEMO_MULTIPLY.asm](B4_CH4_DEMO_MULTIPLY.asm) | PASS | PASS | $C100/$C101=$DD/$00 (13 × 17 = 221). |
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+## Source-page execution review (2027-01-01; batch 1)
+
+The 243-page source PDF was retrieved from the owner's library. Chapter 1–2's 13 indexed program IDs plus the additional 1.3a alternative were examined. All 14 local translations assembled in Kick Assembler 5.25 and executed in VICE x64sc 3.9 (PAL, stock C64 ROM). Dr. Watson immediate suffix mnemonics were mapped to standard immediate addressing; relative numeric branch offsets were translated to equivalent labels, and absolute jumps were retained at original origin $033C. The VICE monitor invoked each unit independently, checked return to its caller and screen/color RAM; upper color-RAM bits are not significant. The remainder of the book's indexed programs are **pending**, not validated by these results.
+
+| Program | PDF page | Kick | VICE | Observed result |
+|---|---:|---|---|---|
+| 1.1 | 15 | PASS | PASS | $0400=$00, color 0. |
+| 1.2 | 19 | PASS | PASS | $0400/$0402=$01/$03, colors 1/3. |
+| 1.3 | 24 | PASS | PASS | $0400/$0402=$01/$01, colors 1/1, X=1. |
+| 1.3a (additional) | 24 | PASS | PASS | Same two screen cells; Y=1. |
+| 1.4 | 25 | PASS | PASS | Same two screen cells; X=1. |
+| 2.1 | 28 | PASS | PASS | Jump path and return; $0400=$01, color 1. |
+| 2.2 | 30 | PASS | PASS | Subroutine path and return; $0400=$01, color 1. |
+| 2.3 | 32–33 | PASS | PASS | Partial listing on 32 completed on 33; X=0, $0400=$00, color 0. |
+| 2.4 | 34 | PASS | PASS | X=0, $0400=$00, color 0. |
+| 2.5 | 35 | PASS | PASS | X=$5A, $0400=$5A, color 1. |
+| 2.6 | 37 | PASS | PASS | X=$53, $0400=$53, color 1. |
+| 2.7 | 38 | PASS | PASS | Y=0, $0400=$2A, color 1. |
+| 2.8 | 40 | PASS | PASS | Y=$5A, $0400=$5A, color 1. |
+| 2.9 | 41 | PASS | PASS | Y=$5A, $0400=$5A, color 7. |
+
+The original cassette assembler's interactive UI and hardware display were not tested. The 14 successful runs establish the stated screen-RAM results only, not all programs in the book. Original copyrighted program text and locally built binaries are not distributed.
