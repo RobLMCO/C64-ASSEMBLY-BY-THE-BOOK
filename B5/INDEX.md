@@ -59,3 +59,20 @@ Two isolated 6510 code listings were transcribed locally from their page images,
 | C-31 OOPLOT | 252–253 / 262–263 | PASS | PASS, fixture | At X/2=0, Y=0, color 2: byte $55 became $95; repeating left it $95; adjacent $4001 unchanged. At Y=199 the routine rejected the coordinate and $5E07 was unchanged. |
 
 Both routines use a strict Y < 199 bound as printed, excluding logical bitmap row 199. This observation is not a verified defect in the full game. Full-game integration, BASIC utilities, original macro libraries, and remaining assembly source listings are pending. No original game binaries, graphics or audio assets were reproduced.
+
+## Source-page execution review (2027-01-01; batch 2)
+
+Source PDF SHA-256: `b5cc965e740522cbc98b6df07a596f9f3396988d2abe5f65ccf8a545ac1120ac`. Additional source-page verification used local Kick Assembler 5.25 and VICE x64sc 3.9 PAL, never the proprietary original assembler. The macros below are separate bounded test units inside C-1, not 17 new numbered listings.
+
+| Locator | Unit | Kick | VICE functional observation |
+|---|---|---|---|
+| C-3, PDF 142–143; C-1/C-2 dependencies | Complete INTER-DEMO | PASS | PASS: assembled 182 instruction bytes exactly matching C-4 printed machine code (excluding two trailing padding zeros). Actual VIC-II writes alternated blue at raster $96 (150), green at $FB (251), across two consecutive frames, using original IRQ vector setup and return macros. Continuous main loop was stopped with monitor watchpoints. |
+| C-1 PDF 132–133 | DBINC, DBDEC | PASS | PASS: $12FF + 2 = $1301; $1300 − 2 = $12FE |
+| C-1 PDF 134–135 | DBADC, DBADCI, DBSBC, DBSBCI | PASS | PASS: carry/borrow propagated through high byte: $12FF + $2002 = $3301; $12FF + 2 = $1301; $3300 − $2002 = $12FE; $1300 − 2 = $12FE |
+| C-1 PDF 135 | NIBLR, NIBLL, ASL2 | PASS | PASS: $AB → $0A/$B0, $1280 doubled to $2500 |
+| C-1 PDF 135 | LSR2 | PASS | **FAIL** for little-endian 16-bit right shift: $0100 became $0000, not $0080. Locally corrected high-byte-first shift returned $0080 in VICE. |
+| C-1 PDF 135–136 | BGT, BLE | PASS | PASS: less/equal/greater branch decisions 0/0/1 and 1/1/0 respectively |
+| C-1 PDF 140–141 | NOT, TPINC, QDINC, TPDEC, QDDEC | PASS | PASS: complement $5A → $A5; verified carries/borrows across 24- and 32-bit boundaries, e.g. $12FFFF + 1 = $130000 |
+| C-10 PDF 160 | ASCBIN screen-code hex converter fragment | PASS | PASS: input screen codes $30/$39/$01/$06 yielded 0/9/10/15; not a test of the whole sound editor. |
+
+Batch 2: 19 distinct original assembly test units (one complete interrupt program, 17 macro units, one editor fragment), 19 assembled, 18 passed stated functional checks, one verified defect and tested correction. C-1/C-2 library translation was sufficient for C-3 but the entire library is not certified. The original full C-5 and C-10 sound programs and C-24 game remain pending integration; dependencies and non-source binary listings are not counted as tested. No copyrighted program bodies, graphics, audio or original binaries were committed.
