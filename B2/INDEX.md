@@ -273,3 +273,18 @@ Current 129-reference disposition: 66 tested entry points (65 pass, 1 fail), 3 e
 | 12-9 | PASS — byte match | PARTIAL | Actual IRQ vector $C000 installed, CIA1 Timer A latch $FFFF stopped pending first pulse with IRQ enabled, CIA2 B CNT mode running and latch $0001. Source reached first CNT poll. No external pulse sequence or measurement-result validation. |
 
 **Current complete disposition of the 129 reference locators:** 89 assembly entry-point builds matched (84 VICE fixture passes, 3 failures with local corrections verified, 2 partial setup validations); 3 equivalent references; 22 non-standalone instruction/calculation illustrations; 13 BASIC support programs awaiting execution; 2 source entries remain untested (6-15 SID sweep and 10-11 song engine; no music data reconstructed). The three failures are 5-9, 7-9 and 7-13. Existing repository source files are unchanged.
+
+
+## BASIC support-host follow-up (2027-01-01)
+
+Five nonmusical supporting programs were separately tokenized with VICE petcat 3.9 and exercised in the actual stock PAL VICE x64sc 3.9 BASIC interpreter using keyboard-buffer input and a terminal SYS sentinel where the original program ends. Source scan SHA-256 `73585d4adf1a523d20092e7e30a17fc5cacf36912f2165ec237ce6d76509d62d`. These are **BASIC host checks, not new native assembly test units**.
+
+| Example / PDF page | Result | Actual observation |
+|---|---|---|
+| 2-7 / 48 | PASS | All six printed loader bytes matched at $C000–$C005; native SYS executed, VIC $D018 became $17, terminal sentinel reached. |
+| 2-8 / 50 | PASS | Keyboard address and six hexadecimal byte entries entered through actual INPUT; all six target bytes matched and sentinel reached. Loader stops on first $60 as documented; embedded $60 operands remain outside this test. |
+| 3-7 / 60 | PASS | Visual page inspection confirmed the loop index in the sprite definition; actual BASIC run wrote all 63 sprite bytes at $0340–$037E to $FF, adjacent guards unchanged, terminal sentinel reached. |
+| 2-10 / 52 | DISCREPANCY on fresh 1541; corrected disk path passes | Actual original BASIC run stopped at its error check when stock DOS returned normal startup status 73. Private variant permitting normal startup status created the expected SEQ file in an emulated 1541 D64; independent extraction verified both printed bounds and all four decimal values 0, 127, 128, 255. File count returned to zero. |
+| 2-11 / 53 | PARTIAL (locally adjusted disk path passes) | Uses the same startup-status gate as 2-10. The private variant permitting status 73 loaded the independently created SEQ file, restored all four deliberately overwritten RAM bytes to $00/$7F/$80/$FF and closed both files. Full original cold-start execution not established; no cassette transport exercised. |
+
+Separate host totals: **5 reviewed/exercised, 3 scoped passes, 1 original cold-start discrepancy with verified local disk correction, 1 partial (adjusted disk path only)**. Native assembly totals remain 89 attempted, 84 passes, 3 discrepancies and 2 external-CNT partials. The other eight BASIC hosts (including printer, graphics, physical-input and frequency examples) are not claimed to have passed; no book-derived source or binaries have been published.
