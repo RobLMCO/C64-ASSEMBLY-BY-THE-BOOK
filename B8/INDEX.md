@@ -38,3 +38,19 @@ Automated scan of all 122 PDF pages (OCR for image-only sources). The following 
 Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+## Source-PDF review and functional verification (2027-01-01)
+
+All seven candidate pages reviewed from the 122-page source scan (SHA-256 `aeb7d28cf7dc5ba1e2c9668f1a487429799d22dfa21e6f2273ccb89f920b897a`). Native Merlin macro directives were translated to Kick syntax or expanded in private test fixtures; Merlin's own assembler/parser was not executed.
+
+| PDF page (printed) | Test unit | Kick 5.25 / VICE 3.9 PAL result |
+|---|---|---|
+| 54 (44) | Four-entry table membership loop | PASS: $BC found, $99 rejected; external branch destinations supplied by harness |
+| 67 (57) | Four repeated accumulator shifts | PASS: $12 → $20 |
+| 76–77 (66–67) | Byte transfer macro | PASS: $23 copied |
+| 76–77 (66–67) | Nested double-byte transfer | PASS: $2345 fixture bytes copied to respective addresses ($23/$45) |
+| 77 (67) | Nested POKE/HTAB example | PASS: horizontal cursor byte $D3 became $11 |
+| 78 (68) | Two swaps with scratch location | PASS: initial $06/$07/$1000 = $11/$22/$33; final $33/$11/$22 |
+| 79 (69) | Move macro with indirect-indexed and immediate-indexed calls | PASS: copied $45 and wrote $03 to indexed target; fixture supplied pointer/addresses |
+
+Seven distinct test units passed assembly and actual VICE functional checks. PDF 75 contains a reused-label fragment dependent on unspecified tables and subroutine; not executed. PDF 79's string-print macro relies on an unspecified SENDMSG implementation and embedded-string return convention; not assembled as a complete program. No original program bodies or binaries published.
