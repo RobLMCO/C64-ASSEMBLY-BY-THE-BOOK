@@ -53,26 +53,28 @@ The B6 procedure has now been applied to all 23 other reference-title indexes wi
 
 **Continuation checkpoint (January 1):** 82 additional original native machine-code units/variants attempted across B2–B4, B12–B15, B18, B20 and B23. The updated cumulative machine-code totals, including B6, are **424 attempts, 356 scoped passes, 60 original defects/discrepancies, 8 partial or limited**. Changes from the preceding checkpoint are +82 attempts, +60 passes, +21 defects, +1 partial (net; B18 upgrades an earlier partial to a scoped pass). In addition, six B16 BASIC hosts were actually executed (3 scoped passes, 2 initial-position discrepancies with local corrections, 1 analog-input partial), and the existing B6 wedge passed its full BASIC-interpreter integration retest. The four earlier B1 BASIC tests and six B16 host tests are not counted in the native totals. B20's 27 integrated dispatcher scenarios are not individual listings or extra unit counts. The next batch will continue feasible remaining nonmusic native code rather than repeat completed tests.
 
+**Second continuation checkpoint (January 1):** 22 additional native units/variants attempted across B3, B5, B11, B14 and B15, yielding 15 newly scoped passes and seven newly reproduced discrepancies. B18 additionally reclassifies one previously scoped pass after the full Moving Maze PAL/NTSC fuel-rate test, so net changes are +22 attempted, +14 pass, +8 discrepancies, and no change to partials. Cumulative native totals including B6 are **446 attempts, 370 scoped passes, 68 defects/discrepancies, 8 partial or limited**. Six additional BASIC hosts were exercised separately: five B2 supports (3 pass, 1 discrepancy, 1 partial) and the B6 file-transfer menu (screen path pass; disk-output path discrepancy corrected and verified). These and the earlier B1/B16 host tests do not add to native counts. Further known feasible nonmusic native units remain in B3/B4/B5/B14/B15; the B16 IRQ runtime remains partial. Original code and binaries remain private.
+
 | Book | Cumulative test units | Pass | Defect / discrepancy | Partial | Scope and remaining work |
 |---|---:|---:|---:|---:|---|
 | [B1](./B1/INDEX.md) | 4 | 4 | 0 | 0 | BASIC tokenization; 84 numbered captions, 80 still unexecuted; printed 1-1 passes; existing repository transcription differs. |
-| [B2](./B2/INDEX.md) | 89 | 84 | 3 | 2 | All 129 locators dispositioned; 13 BASIC support, two excluded SID/music units, two external CNT setup-only; 3 equivalents, 22 illustrations. |
-| [B3](./B3/INDEX.md) | 36 | 27 | 7 | 2 | NAME GAME and graphics programs tested; remaining SHOWCHRS variants, larger sprite programs; music excluded. |
+| [B2](./B2/INDEX.md) | 89 | 84 | 3 | 2 | All 129 locators dispositioned; 5 BASIC support hosts tested separately (3 pass, 1 discrepancy, 1 partial); 8 support hosts pending; 2 CNT setup-only; music excluded. |
+| [B3](./B3/INDEX.md) | 38 | 28 | 8 | 2 | SHOWCHRS failed original bitmap and local correction passed; BIGCHRS 2×2 glyph passed, larger sprites pending; music excluded. |
 | [B4](./B4/INDEX.md) | 81 | 70 | 11 | 0 | All indexed chapter 1–8 assembly anchors dispositioned; corrected ROM calls; BASIC drivers and exercises not integrated. |
-| [B5](./B5/INDEX.md) | 26 | 25 | 1 | 0 | Includes full raster demo, plotting, macros and movement checks; C5/C10/C24 integration and library routines pending. |
-| [B6](./B6/INDEX.md) | 11 | 10 | 1 | 0 | Full printed BASIC command-wedge driver now passes in actual interpreter; Supermon DATA generator remains separate. |
+| [B5](./B5/INDEX.md) | 30 | 29 | 1 | 0 | Four C24 nonmusic fragments passed; further game logic and library helpers pending; no full mixed-audio game claim. |
+| [B6](./B6/INDEX.md) | 11 | 10 | 1 | 0 | Full wedge host passed; file-transfer host disk-to-screen passes, original disk-to-disk filename defect corrected. Supermon generator OCR insufficient. |
 | [B7](./B7/INDEX.md) | 2 | 1 | 1 | 0 | Macro fragment tests; comparison condition corrected; incomplete fragment not executable. |
 | [B8](./B8/INDEX.md) | 7 | 7 | 0 | 0 | Macro mechanisms tested; unavailable table and string-print dependencies pending. |
 | [B9](./B9/INDEX.md) | 5 | 4 | 1 | 0 | Includes actual 1541 file output; cursor-coordinate defect corrected; tape loader pending. |
 | [B10](./B10/INDEX.md) | 2 | 2 | 0 | 0 | Two tutorial variants; cartridge monitor/ROM not tested. |
-| [B11](./B11/INDEX.md) | 18 | 10 | 8 | 0 | 86 anchors classified; C64/portable 6502 mnemonic and DATA units; other computers and larger utilities separate. |
+| [B11](./B11/INDEX.md) | 27 | 17 | 10 | 0 | Nine additional control-flow/addressing fragments; two discrepancies; remaining illustrative/other-system/BASIC material separate. |
 | [B12](./B12/INDEX.md) | 25 | 19 | 6 | 0 | Additional KERNAL, keyboard/serial and 1541 checks; cassette setup failures; raw serial, printer and physical devices pending. |
 | [B13](./B13/INDEX.md) | 7 | 6 | 1 | 0 | All seven identified units bounded-tested; live raster IRQ passes, token-hook restoration defect locally corrected. |
-| [B14](./B14/INDEX.md) | 12 | 9 | 3 | 0 | Live raster/16-sprite IRQ and printer tests; original-address printer passes, relocation claim fails; longer graphics/CHRGET pending. |
-| [B15](./B15/INDEX.md) | 53 | 46 | 7 | 0 | Exact new ROM copy and scroll payloads; scroll-right defect corrected; remaining nonmusic source candidates and hosts. |
-| [B16](./B16/INDEX.md) | 11 | 6 | 2 | 3 | Six additional original BASIC hosts exercised separately (3 pass, 2 discrepancy, 1 partial); machine-code totals unchanged. |
+| [B14](./B14/INDEX.md) | 15 | 10 | 5 | 0 | DRAW and mixed-mode integration discrepancies; Sketchpad cursor live IRQ passed; full UI and disk operations separate. |
+| [B15](./B15/INDEX.md) | 57 | 48 | 9 | 0 | Four added shift, joystick and smooth-scroll units; two original defects corrected; further native graphics/file/input routines pending. |
+| [B16](./B16/INDEX.md) | 11 | 6 | 2 | 3 | Six BASIC hosts tested separately; 515-byte IRQ payload rechecked byte-exact, asynchronous runtime remains partial. |
 | [B17](./B17/INDEX.md) | 4 | 3 | 1 | 0 | Original SAVE has missing X and wrong KERNAL call; corrected real 1541 disk variant passed; tape untested. |
-| [B18](./B18/INDEX.md) | 14 | 10 | 3 | 1 | New BASIC, Maze IRQ, MLX disk helpers and Sketchpad disk roundtrip verified; relocation issue and partial UI noted. |
+| [B18](./B18/INDEX.md) | 14 | 9 | 4 | 1 | Moving Maze engine PAL/NTSC integration: game state/refueling/IRQ tested; fuel-rate documentation discrepancy reclassifies one prior pass; UI pending. |
 | [B19](./B19/INDEX.md) | 1 | 1 | 0 | 0 | Shared demonstration across German/Italian manuals; cartridge-specific functionality not tested. |
 | [B20](./B20/INDEX.md) | 9 | 5 | 4 | 0 | One added original full graphics package fails syntax; normalized integration tested in 27 scenarios (19 pass, 2 observations, 6 fail); local fixes verified. |
 | [B21](./B21/INDEX.md) | — | — | — | — | 40 anchors classified as C/reference, not native assembly; separate compiler required. |
