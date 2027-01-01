@@ -143,3 +143,38 @@ Scanned the existing PDF text layer on all 373 pages; 32 pages yielded no text (
 Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+
+## Private-source machine-language verification — 2027-01-01
+
+Source: owner's 373-page PDF, SHA-256 `08d6064bac2ebd2a0823303b98c5ed5c86c7ecf1a1a29f951857a5d29d0f5298`. Printed page = PDF page minus 8 in the located examples.
+
+**Method and scope:** A whole-file text-layer screening found the machine-language material primarily in BASIC `DATA` loaders, not mnemonic assembly listings. The scanned DATA rows were checked visually rather than trusting OCR digits (the text layer frequently reads a slashed zero as another digit). The following 11 distinct executable byte payloads/variants were privately rebuilt as Kick Assembler 5.25 byte directives, with original load address and byte count verified against the generated PRG. This is **byte-exact object-code rebuilding, not a claim that the book printed mnemonic source**. VICE x64sc 3.9 ran the payloads at their actual entry addresses using controlled keyboard-scan bytes, CIA inputs (fixture-driven through emulated data-direction/output registers), VIC-II registers, and memory assertions. No complete BASIC game, original BASIC loader, or physical controller was tested.
+
+| Printed page / PDF page | Source program / payload | Kick build / size | VICE result |
+|---|---|---|---|
+| 215 / 223 | 8-9 keyboard character controller | PASS, 96 bytes | **PARTIAL/DEFECT:** four directional deltas and idle passed; fire flag sets on fire key but stays set when a direction is pressed immediately afterward. Caller-side pre-call flag reset verified. |
+| 216–217 / 224–225 | 8-10 keyboard character demo | Reference to 8-9 payload | BASIC harness not tested separately. |
+| 218–219 / 226–227 | 8-11 fast keyboard character controller | PASS, 181 bytes | PASS: positions 04FF→0500→04D8→0500→04FF and screen cell updated; original direction-key fixtures. |
+| 219–220 / 227–228 | 8-12 fast keyboard character demo | Reference to 8-11 payload | BASIC harness not tested separately. |
+| 220–221 / 228–229 | 8-13 joystick character controller | PASS, 146 bytes | PASS: up/down/left/right produce −40/+40/−1/+1, diagonal up-left −41, fire set and idle direction neutral. |
+| 221–222 / 229–230 | 8-14 joystick character demo | Reference to 8-13 payload | BASIC harness not tested separately. |
+| 222–223 / 230–231 | 8-15 keyboard sprite controller | PASS, 124 bytes | **PARTIAL/DEFECT:** four directions and X seam 255→256→255 passed (VIC high bit toggled correctly). Fire flag retains a previous assertion when directional key is selected. Caller-side pre-call reset verified. |
+| 223–224 / 231–232 | 8-16 keyboard sprite demo | Reference to 8-15 payload | BASIC harness not tested separately. |
+| 224 / 232 | Keyboard sprite speed extension | PASS, 137 bytes | PASS: SYS 954/957/960 move X by 4/3/2 pixels respectively in controlled fixture. |
+| 225 / 233 | 8-17 joystick sprite controller | PASS, 109 bytes | PASS: four directional VIC adjustments, diagonal up-left and idle. |
+| 226 / 234 | 8-18 joystick sprite demo | Reference to 8-17 payload | BASIC harness not tested separately. |
+| 226–227 / 234–235 | Joystick sprite speed extension | PASS, 122 bytes | PASS: SYS 937/940/943 move X by 4/3/2 pixels respectively. |
+| 227–229 / 235–237 | 8-19 two-sprite joystick IRQ controller | PASS, 515 bytes, source checksum 71433 matched | PARTIAL PASS: initializer set IRQ vector to C034 and both sprite X/Y pairs to 125. Explicit calls to movement routine for each port changed sprite 0 Y to 124 and sprite 1 Y to 126; VIC enable mask 03. Full asynchronous IRQ timing, all edge boundaries and physical joysticks not separately exercised. |
+| 231 / 239 | 8-20 paddle reader | PASS, 64 bytes | PARTIAL PASS: returned successfully; restored CIA data-direction register to fixture value 2F. Analog paddle positions, physical buttons and both-port axis accuracy not verified. |
+| 231–232 / 239–240 | 8-21 paddle-controlled sprite demo | Reference to 8-20 payload | BASIC harness and analog input not tested separately. |
+| 248–249 / 256–257 | 9-4 collision demo | Reuses joystick speed extension | Payload variant already tested above; BASIC collision/display logic untested. |
+| 252–253 / 260–261 | 9-6 invisible-character detection | Reuses joystick speed extension | Payload variant already tested above; BASIC character/collision behavior untested. |
+| 330 / 338 | 14-2 Magneto-specific character controller, lines 5020–5120 | PASS, 181 bytes | PASS: changed lower screen bound stops upward movement at 04A0, allows downward move to 04C8; full game untested. |
+| 352–353 / 360–361 | Appendix J Automatic Proofreader | PASS, 133 bytes, source checksum 17539 matched | PARTIAL PASS: original KERNAL CHRIN vector F157 replaced by 0396, original vector preserved in 0397–0398; second initialization idempotent. Interactive checksum display/typing not independently exercised. |
+
+**Additional observed documentation issue:** The optional BASIC fire test preceding Program 8-17 (PDF 233) describes a mask result of 16 as a pressed joystick button. The fixture and 8-13 code use active-low CIA joystick input: bit 4 clear means pressed. The optional line itself was not tokenized or run; treat its condition as a documentation discrepancy, not an assembly failure.
+
+**Batch totals:** 11 distinct original object payloads/variants packaged by Kick Assembler and run in VICE: 6 pass their chosen functional fixtures, 2 had verified fire-flag defects despite successful movement, and 3 pass only limited installation/control/restoration checks. The two caller-side flag resets also passed targeted checks; they are not changes to the book or repository sources. Duplicate/basic-host references listed in the table are not counted as separate verified assembly programs.
+
+**Remaining scope:** The work identifies the machine-code DATA families found by screening the existing text layer and targeted scanned pages. All 124 OCR candidate anchors were not individually verified against page images. The remaining BASIC programs, graphics/sprite DATA, complete games, collision demos, and exact duplicated DATA rows in BASIC hosts are not independent verified assembly listings. Other undiscovered machine-language material on textless or OCR-corrupted pages is possible. No original source or binary was added to GitHub.
