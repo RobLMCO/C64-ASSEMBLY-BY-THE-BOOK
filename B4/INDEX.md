@@ -219,3 +219,39 @@ Chapter 8 and its printed appendix solution have now been examined against the o
 The BASIC-only drivers/POKE data 8.8, 8.10, 8.12, 8.14, 8.17 and 8.23 were classified, not assembled. The 8.17 BASIC driver additionally prints POKE 1/2 instead of USR vector addresses 785/786; this was confirmed by visual inspection, but the BASIC driver was not executed. Interactive BASIC wrappers and arbitrary inputs beyond stated fixtures have not been certified.
 
 Cumulative source review across four batches: **81 original units/variants attempted; 70 pass, 11 fail**, including one earlier listing that failed historical assembly as printed. Counts exclude BASIC/data-only entries and separate locally corrected variants. All existing chapter 1–8 assembly anchors have now received a disposition. Exercise solutions not indexed and the original cassette interface may contain additional material still to review. 
+
+
+## Chapter 9 exercise-answer verification (2027-01-01)
+
+The supplied 243-page PDF's exercise-answer section, printed pp. 9-1–9-18 / PDF 151–168, was examined for independently executable native units. Kick Assembler 5.25 built private adaptations of the book's mnemonic dialect, preserving original absolute addresses and raw branch displacements (the labelled version of Exercise 5.1 was used). VICE x64sc 3.9 PAL executed each in a stock C64 fixture. Screen and color memory were seeded to distinct guard values; memory/registers and return-to-caller breakpoints were inspected. All except the Exercise 8.2 suite returned to the intended sentinel. Original sources and binaries remain private.
+
+| Exercise / PDF page | Result | Concrete observation |
+|---|---|---|
+| 1.1 / 151 | PASS | First screen cell 1, color 1. |
+| 1.2 first / 151 | PASS | Four intended name characters at screen start, all black. |
+| 1.2 alternative / 152 | PASS | Same four characters and colors as first solution. |
+| 1.3 / 152 | PASS | Four corner characters 24, each color 2. |
+| 1.4 / 153 | FAIL | Register swap succeeded (A=1, X=26), but screen first/last cells were 1/26, reverse of exercise request. Local store-operand swap produced 26/1. |
+| 1.5 / 153 | PASS | Corners 5/5/90/42, all color 5; register transfer A/X/Y matched. |
+| 2.1 / 154 | FAIL | Caller with carry clear produced 6, carry set produced 7; subroutine omits carry initialization. Local clear-carry fix produced 6 with initial carry set. Both entry points counted as one integrated unit. |
+| 2.2 / 154 | PASS | 100-step decrement reached Y=0, screen and color both 0. |
+| 2.3 / 154 | FAIL | Screen cell 1034 correct (83), but purple color written at 55396 rather than corresponding 55306. Local address fix passed. |
+| 2.4 / 155 | PASS | X=80 appeared in first cell, white. |
+| 2.5 / 155 | FAIL | With compare reference 900 explicitly seeded zero, X=$FF and screen 255 as required by negative termination, but color nibble 15 instead of stated black. Original doesn't initialize reference; local fix initializes it and sets color explicitly, yielding X=$FF and color 0. |
+| 3.1 / 156 | PASS | Exactly 100 screen codes 90, white color, adjacent screen guards unchanged. |
+| 3.2 / 156 | FAIL | First star went to guard at 1023, next 99 writes were screen code 1, final intended cell untouched. Raw backward branch misses original accumulator reload. Corrected base addresses and loop branch produced exactly 100 stars, white, guards unchanged. |
+| 4.1 / 157 | PASS | Binary 16-bit sum $4301, printed at two intended cells. |
+| 4.2 / 158 | PASS | Borrow propagation yielded high/low 0/200, white. |
+| 4.3 / 158 | PASS | Combined addition and subtraction yielded high/low 0/200, white. |
+| 4.6 i / 159 | PASS | AND result 68, white. |
+| 4.6 ii / 160 | PASS | OR result 91, white. |
+| 4.6 iii / 160 | PASS | XOR result 90, white. |
+| 4.6 iv / 160–161 | PASS | Combined AND/XOR result 26, white. |
+| 4.7 / 161 | PASS | Printed BCD input 134 split to 8/6, white. |
+| 4.8 / 162 | PASS | Printed 3 × 4 fixture yielded screen code 12, white. General 8-bit product range not certified. |
+| 5.1 / 162–163 | FAIL | First red-asterisk loop was overwritten: final actual screen showed 120 diamonds then 256 hearts and no red asterisks. The jump to the heart loop occurs with X exhausted, causing a 256-iteration wrap; source loop order also differs from requested 3→1→2. |
+| 7.1 / 163 | PASS | Actual KERNAL keyboard input A, B, space echoed two letters and consumed queue, returned after terminator. |
+| 7.2 / 163 | PASS | Actual queued A/B/C/D echoed four cells, X=0, queue empty, stack restored. |
+| 8.2 / 165–166 | FAIL | Both original native entry points assembled but failed to return within the bounded eight-million-cycle VICE run on C64. Printed ROM calls use wrong $Axxx pages. Local C64 ROM-entry correction stored packed 4, then calculated square root of 4×9=6. Corrected arithmetic path also returned 65.023198485 for the book's 1.047 × 4038.22 input (reference 65.023198476). BASIC host not executed; its variable-name typo remains separate. Both entry points counted as one suite. |
+
+Chapter 9 Exercise 8.1 repeats Program 8.13, already counted and verified in Chapter 8, so no duplicate count. Exercises 4.4/4.5 and Appendix 1 are calculation answers without executable native listings. These 26 additional original units/variants yielded **19 scoped passes and 7 original discrepancies**, with six local correction variants/suites passing targeted tests. **Cumulative B4: 107 native units/variants attempted; 89 scoped passes, 18 defects/discrepancies, 0 partial.** The exercise-answer native listings are now dispositioned; BASIC drivers, physical cassette interface and reference-only appendix content remain separate. No additional independently executable native answer is known in Chapter 9.
