@@ -34,3 +34,14 @@ A 20-page English scan names Terry Peterson on its title page. Its tutorial and 
 Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+## Source-PDF review and functional verification (2027-01-01)
+
+Reviewed the indexed candidate PDF page 3, neighboring tutorial pages 2–4 and command pages 5–7. Source: 18-page scan, SHA-256 `f1ac3a1297d0796e933ef58944f414f8e84ea0504f3d6b7bc3fe871cda6be5d0`.
+
+| PDF page | Tutorial unit | Kick 5.25 / VICE x64sc 3.9 PAL |
+|---|---|---|
+| 3 | Register output at $1200 | PASS: initialized A=$48 X=$49 Y=$2E; actual KERNAL CHROUT produced screen codes $08 $09 $2E (HI.); VICE stopped at original BRK address |
+| 4 | Continuous-print modification | PASS: three complete loop iterations observed at breakpoint; screen showed HI.HI.HI. |
+
+Two distinct variants assembled and exercised. Page 2 describes registers; pages 5–7 primarily describe monitor commands, not additional complete standalone code. The cartridge's own BRK/RESTORE handling and monitor interface were not tested; VICE monitor breakpoints substituted for HESMON stop control. No original code bodies or binaries published.
