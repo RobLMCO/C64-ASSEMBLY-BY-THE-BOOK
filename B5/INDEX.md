@@ -124,3 +124,17 @@ Nine additional distinct C-1 library macros were expanded privately from the ori
 | 136 / 126 | DBPL | PASS: decrement of X=0 did not branch, X=1 branched on resulting zero. |
 
 All nine units passed the stated scoped tests. These are original macro expansions, not verification of the historical assembler's macro parser, and no source or binary is published. Cumulative B5: **39 native test units, 38 scoped passes, one defect.**
+
+
+### Additional C-24 graphics/state checks
+
+Four distinct nonmusic fragments were assembled in Kick 5.25 and exercised using nine actual VICE 3.9 PAL callable fixtures. Symbols mapped to synthetic RAM and the actual VIC-II register addresses; no proprietary graphics or audio used.
+
+| PDF / printed page | Unit | Scoped result |
+|---|---|---|
+| 234 / 224 | Four-frame sprite-pointer animation | **DISCREPANCY in documented cadence; pointer behavior passes.** Eight pointers advanced within their respective groups of four (including wrap from frame 3 to 0), guard unchanged. Screen counter 5 skipped; 6 and 14 both advanced. Printed comment says every 15th screen, but actual mask/compare triggers every eight counter increments. This is not a full visual-timing test. |
+| 234–235 / 224–225 | Lives bitmap display update | PASS: at screen counter 0, selected synthetic digit 2's entire 16-byte payload copied to $60C0–$60CF; both adjacent guard bytes unchanged. Counter 1 skipped the copy entirely. |
+| 236 / 226 | Mountain sprite shadow transfer | PASS: actual VIC-II XY registers matched all 16 independent fixture bytes, all eight synthetic screen-pointer bytes transferred, all eight VIC color nibbles matched, and X high bits $96, enable/expansion $FF, multicolor $00 read back. |
+| 236 / 226 | Player explosion countdown and pointer restoration | PASS: timer 0 preserved pointer, 2→1 preserved explosion pointer, 1→0 reset pointer to $14. All three returned. Following sound timer code excluded. |
+
+Cumulative B5: **43 native units attempted, 41 scoped passes, 2 defects/discrepancies, no partials.** Remaining longer C-24 game logic, macro variants and BASIC hosts are separate; full mixed-audio game integration not attempted. Original source and binaries remain private.
