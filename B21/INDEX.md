@@ -39,3 +39,16 @@ Companion C compiler, linker and machine-level interface reference; C examples a
 Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+## Source-page classification (2027-01-01)
+
+Verified source: Super-C_1986_Abacus.pdf; 303 physical PDF pages; SHA-256 `4010b51ca3c9d19e98640bddcc8d2a7871a035f35136b9b86c1613d7686fd2d4`. All 40 candidate pages in the existing list were inspected in the PDF text layer and screened for mnemonic/operand pairs. None contains a standalone 6510 assembly listing. The groups below account for all 40 anchors.
+
+| PDF pages | Disposition |
+|---|---|
+| 51, 54, 57, 74, 79, 82, 87, 92, 104, 109 | C language examples or declarations (including macros, functions, arrays and structures) |
+| 177, 178, 180, 183, 186, 190, 198, 200 | C library/API reference and C usage examples |
+| 203–211, 213, 216–219 | C graphics, math and character-library reference/examples |
+| 274–281 | C library function prototypes/reference |
+
+**Kick Assembler / VICE assembly test: N/A (0 eligible units in reviewed anchors).** The book is a C compiler reference; C source is not 6510 assembler source and would require a compatible C64/C128 compiler, linker, runtime and appropriate platform. No C execution or original assembly test is claimed. A whole-document text-layer screening found no immediate hexadecimal 6510 instruction/operand examples; this is not a visual review of every noncandidate page or proof that no machine-code fragment exists elsewhere.
