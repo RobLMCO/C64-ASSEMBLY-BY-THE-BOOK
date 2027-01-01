@@ -117,3 +117,40 @@ The 243-page source PDF was retrieved from the owner's library. Chapter 1–2's 
 | 2.9 | 41 | PASS | PASS | Y=$5A, $0400=$5A, color 7. |
 
 The original cassette assembler's interactive UI and hardware display were not tested. The 14 successful runs establish the stated screen-RAM results only, not all programs in the book. Original copyrighted program text and locally built binaries are not distributed.
+
+## Source-page execution review (2027-01-01; batch 2)
+
+Chapter 3 and indexed chapter 4 source examples were examined, including the printed 3.6a alternate, and the two different programs both labeled 4.5. There were 26 original assembly units/variants in this batch: 25 passed the stated emulator checks; 4.15 has a confirmed missing operand and its printed-behavior test failed. A local corrected candidate also assembled and passed. A separate BASIC patch instruction (4.4) and the embedded algorithm fragment (4.5a) were checked as part of surrounding examples rather than counted as standalone assembly programs. All local Kick Assembler 5.25 builds and VICE x64sc 3.9 checks used the original $033C entry, normalized mnemonic syntax, explicitly set binary arithmetic state and independent return sentinel. For the animation/delay routines, masking the ROM IRQ in the test caller removed cursor-blink changes; this is a test fixture, not a change to book code.
+
+| Program | PDF page | Kick | VICE | Observation |
+|---|---:|---|---|---|
+| 3.1 | 43 | PASS | PASS | First 100 screen bytes $5A, color 1; next cell unchanged. |
+| 3.2 | 44 | PASS | PASS | First 40 screen bytes $2A, color 1. |
+| 3.3 | 45 | PASS | PASS | Final diamond $5A at $04FF; earlier 255 cells blank, plus a write to $03FF as printed. |
+| 3.4 | 47 | PASS | PASS | Delay exits with X=0. |
+| 3.5 | 47 | PASS | PASS | Nested delay exits with X=Y=0. |
+| 3.6 | 48 | PASS | PASS | Screen cells $0400–$04FF returned to space and color 1, Y=0. |
+| 3.6a (additional) | 50 | PASS | PASS | Same final memory result with longer nested delay. |
+| 3.7 | 52 | PASS | PASS, fixture | Zero-page value $5A at $A0 appears at $0400 in color 1. |
+| 3.8 | 53 | PASS | PASS | Screen holds successive codes 0–99 in first 100 locations. |
+| 3.9 | 55 | PASS | PASS, fixture | Indexed indirect pointer fixture yielded $11/$22/$33/$44 in four screen cells. |
+| 4.2 | 60 | PASS | PASS | Overflow termination produced $00 in $0400, color 1. |
+| 4.3 | 62 | PASS | PASS | High/low result $09/$0A (2514 decimal). |
+| 4.3a | 64 | PASS | PASS | Hex input version gives same result. |
+| 4.4 | 63 | N/A, BASIC patch | PASS, fixture | Equivalent monitor POKE to 842 replaced NOP, demonstrated loss of carry: $08/$0A. Not independently tokenized as a BASIC program. |
+| 4.5 (subtraction) | 65 | PASS | PASS | 4-2 -> $02. |
+| 4.5 (multiplication) | 66 | PASS | PASS | 2×3 -> $06. |
+| 4.5a | 66 | N/A (fragment) | Included above | The loop is excerpted from the multiplication routine. |
+| 4.6 | 67 | PASS | PASS | $01/$10 (16×17 = 272). |
+| 4.6a | 68 | PASS | PASS | Quotient $0F, remainder $00 (30÷2). |
+| 4.9 | 72 | PASS | PASS | Logical AND -> $02. |
+| 4.9a | 72 | PASS | PASS | Immediate AND -> $02. |
+| 4.10 | 73 | PASS | PASS | Inclusive OR -> $B5. |
+| 4.11 | 74 | PASS | PASS | XOR -> $A1. |
+| 4.12 | 76 | PASS | PASS | Right shift 149 -> $4A; carry set. |
+| 4.13 | 76 | PASS | PASS | Four shifts of 18 -> $01. |
+| 4.14 | 77 | PASS | PASS | Left shift 149 -> $2A; carry set. |
+| 4.15 | 80 | FAIL as historical source; PASS as test translation | FAIL / local correction PASS | Printed LSR has no operand (confirmed by magnified scan), unlike the book's accumulator form LSRA. Interpreting it as accumulator shift while preserving both numeric branch displacements gives $00, not expected $04. Supplying its missing multiplier-memory operand (and leaving offsets unchanged) produces $04. |
+| 4.15a | 83 | PASS | PASS | Quotient $0F, remainder $01 (31÷2). |
+
+Source observations: chapter 3's discussion assumes a 2 MHz CPU for delay conversions; the real PAL C64 runs at approximately 0.985 MHz, so printed wall-time estimates are not applicable. The delays and final screen states were verified, but visual animation timing was not. Chapter 5 onward remains pending, and unindexed chapter 4 examples (e.g., 4.7/4.8) have not yet been tested. Original code bodies and generated builds remain private.
