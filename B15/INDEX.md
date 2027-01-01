@@ -190,3 +190,45 @@ Scanned the existing PDF text layer on all 629 pages; 32 pages yielded no text (
 Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+
+## Private-source assembly verification — 2027-01-01 (batch 1)
+
+Source: owner's 629-page PDF, SHA-256 `753ce2f1aa077c3245871cb64f16e15fa4eeab151cb574801d7c27de5acdfc28`. Pages are one-based; printed page = PDF page minus 10 for the examples below.
+
+**Scope:** The PDF text layer was screened across all pages for mnemonic-bearing lines. Selected short, isolateable original routines were transcribed privately, with labels and fixture entry/exit instructions added where the example was a fragment. Kick Assembler 5.25 built 28 original test units (23 in the initial image and 5 in the additional image). VICE x64sc 3.9 ran the original routines on the emulated C64 with controlled memory fixtures and verified return breakpoints and output bytes. Three additional locally corrected routines were also built and tested. No book code or assembled binary is reproduced here.
+
+| Printed page / PDF page | Test unit | Assembly | VICE result / evidence |
+|---|---|---|---|
+| 205 / 215 | Screen-byte store | PASS | PASS: writes FF to 0400. |
+| 217 / 227 | Two-byte increment | PASS | PASS: 12FF → 1300 and 127F → 1280. |
+| 217 / 227 | Two-byte decrement | PASS | PASS: 1300 → 12FF and 1280 → 127F. |
+| 217 / 227 | Two-byte addition | PASS | PASS: FFFF + 0001 → 0000; 1212 + 3434 → 4646. |
+| 217 / 227 | Two-byte subtraction | PASS | PASS: 0000 − 0001 → FFFF and 1234 − 0101 → 1133. |
+| 217–218 / 227–228 | Multiplication | PASS | PASS: 255 × 255 = 65025, 15 × 9 = 135, 0 × 171 = 0. |
+| 218 / 228 | Division | PASS | PASS: 255 ÷ 3 = 85 r0; 257 ÷ 5 = 51 r2; 65278 ÷ 255 = 255 r253. Quotient-in-byte precondition respected. |
+| 218 / 228 | Two-byte comparison | PASS | PASS: equality fixture sets both zero and carry; other relational cases not exercised. |
+| 219 / 229 | Address decrement | PASS | PASS: 2000 → 1FFF and 2001 → 2000. |
+| 219 / 229 | Ascending five-byte HELLO copy | PASS | PASS: expected five bytes at 1E00–1E04. Data encoding fixed explicitly for the fixture (not a default-screen visual test). |
+| 219 / 229 | Descending HELLO copy | PASS | **DISCREPANCY:** writes HELLO in ascending memory at 1E01–1E05, not reversed as described; local destination-offset correction writes 1E00–1E04 and passed. |
+| 219 / 229 | Byte range classification | PASS | PASS: 4/5/9/10 take below/in/in/above branches, using test-only branch handlers. |
+| 220 / 230 | 512-byte copy A | PASS | **FAIL:** printed Y initialization reads CPU port register $00 rather than immediate zero. Initial destination samples stayed unfilled; local immediate-zero correction passed. |
+| 220 / 230 | 512-byte copy B | PASS | PASS: checked representative color-memory nibbles including both page boundaries. |
+| 220 / 230 | 512-byte copy C | PASS | PASS on first invocation: representative color-memory nibbles and page boundaries. Self-modification makes repeat invocation unsafe without reset, as text notes. |
+| 221 / 231 | Save zero page | PASS | PASS: known four-byte sample copied to fixture storage. |
+| 221 / 231 | Restore zero page | PASS | PASS: known four-byte sample restored, with fixture preserving processor-port bytes. |
+| 221 / 231 | Screen-row pointer | PASS | PASS: rows 0, 10, 24 yield 0400, 0590, 07C0. |
+| 223 / 233 | Two's complement | PASS | PASS: 55→AB, 80→80, 00→00. |
+| 224 / 234 | Packed BCD addition | PASS | **FAIL:** 099999 + 1 produces invalid packed BCD 0A0000 because binary increment of the high packed byte ignores decimal correction. 567890+1234 and 009999+1 passed. Local decimal ADC carry propagation produced 100000 and passed. |
+| 224 / 234 | Five-digit screen score | PASS | PASS: 00999 + 00001 displays bytes for 01000. |
+| 248 / 258 | KERNAL cursor and character output | PASS | PASS: actual PLOT/CHROUT called; expected screen code at row 9, column 3. |
+| 255 / 265 | Modulo-21 fragment | PASS | PASS: FF→03, 15→00. |
+| 278 / 288 | Screen character increment | PASS | PASS: 20→21. This is the ML body, not its original BASIC REM container. |
+| 312 / 322 | 256-byte memory copy | PASS | PASS: known first, second and final byte values copied. |
+| 323 / 333 | Subtract constant from two-byte value | PASS | PASS: 0400−026A=0196. |
+| 422 / 432 | Overlap-safe sprite-memory shift | PASS | PASS: sampled values moved one address higher including final endpoint. |
+| 557 / 567 | ASCII case conversion | PASS | PASS: A→a, z→Z, @ unchanged. |
+
+**Batch totals:** 28 original units built; 25 passed the stated fixture checks, 3 failed or contradicted their described behavior. All 3 local corrections built and passed their targeted retests. 54 monitor return breakpoints across original and correction fixtures. These are **not** 28 fully stand-alone BASIC application programs; code fragments with fixture labels and returns are counted separately. Only the behavior described in the evidence column was tested.
+
+**Remaining review:** This is a partial B15 verification, not a complete sweep of all 207 candidate anchors or 146 captions. In particular the machine-specific ROM/vector/interrupt examples, BASIC loaders and their embedded DATA, monitor macro examples, disk and tape routines, hardware-dependent SID examples and other instruction-reference fragments still require individual source confirmation and test design. The earlier candidate page list remains unchanged and is not a list of tested programs. No original source or executable was added to GitHub.
