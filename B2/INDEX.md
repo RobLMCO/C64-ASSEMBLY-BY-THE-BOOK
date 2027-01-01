@@ -37,7 +37,7 @@ PDF extent: 316 pages. Printed-page numbers use the scan pagination offset verif
 | Example 4-10 | 67 | 81 | Kick PASS; VICE fixture PASS |
 | Example 4-11 | 68 | 82 | Instruction/calculation illustration; not standalone |
 | Example 4-12 | 69 | 83 | Kick PASS; VICE fixture PASS |
-| Example 4-13 | 74 | 88 | Location only; verification pending |
+| Example 4-13 | 74 | 88 | Kick PASS; VICE fixture PASS |
 | Example 5-1 | 80 | 94 | Kick PASS; VICE fixture PASS |
 | Example 5-2 | 80 | 94 | Kick PASS; VICE fixture PASS |
 | Example 5-3 | 80 | 94 | Kick PASS; VICE fixture PASS |
@@ -45,25 +45,25 @@ PDF extent: 316 pages. Printed-page numbers use the scan pagination offset verif
 | Example 5-5 | 82 | 96 | Kick PASS; VICE fixture PASS |
 | Example 5-6 | 82 | 96 | Kick PASS; VICE fixture PASS |
 | Example 5-7 | 83 | 97 | Kick PASS; VICE fixture PASS |
-| Example 5-8 | 84 | 98 | Location only; verification pending |
-| Example 5-9 | 85 | 99 | Location only; verification pending |
-| Example 5-10 | 87 | 101 | Location only; verification pending |
+| Example 5-8 | 84 | 98 | Kick PASS; VICE fixture PASS |
+| Example 5-9 | 85 | 99 | Kick PASS; VICE FAIL (see below) |
+| Example 5-10 | 87 | 101 | Kick PASS; VICE fixture PASS |
 | Example 6-1 | 94 | 108 | Instruction/calculation illustration; not standalone |
 | Example 6-2 | 94 | 108 | Instruction/calculation illustration; not standalone |
-| Example 6-3 | 96 | 110 | Location only; verification pending |
+| Example 6-3 | 96 | 110 | Kick PASS; VICE fixture PASS |
 | Example 6-4 | 97 | 111 | Instruction/calculation illustration; not standalone |
 | Example 6-5 | 98 | 112 | Instruction/calculation illustration; not standalone |
-| Example 6-6 | 98 | 112 | Location only; verification pending |
+| Example 6-6 | 98 | 112 | Kick PASS; VICE fixture PASS |
 | Example 6-7 | 100 | 114 | Kick PASS; VICE fixture PASS |
 | Example 6-8 | 102 | 116 | Instruction/calculation illustration; not standalone |
 | Example 6-9 | 102 | 116 | Instruction/calculation illustration; not standalone |
 | Example 6-10 | 103 | 117 | Instruction/calculation illustration; not standalone |
 | Example 6-11 | 103 | 117 | Kick PASS; VICE fixture PASS |
-| Example 6-12 | 104 | 118 | Location only; verification pending |
-| Example 6-13 | 104 | 118 | Location only; verification pending |
-| Example 6-14 | 105 | 119 | Location only; verification pending |
+| Example 6-12 | 104 | 118 | Kick PASS; VICE fixture PASS |
+| Example 6-13 | 104 | 118 | Kick PASS; VICE fixture PASS |
+| Example 6-14 | 105 | 119 | Kick PASS; VICE fixture PASS |
 | Example 6-15 | 106 | 120 | Location only; verification pending |
-| Example 6-16 | 108 | 122 | Location only; verification pending |
+| Example 6-16 | 108 | 122 | Kick PASS; VICE fixture PASS |
 | Example 6-17 | 110 | 124 | BASIC supporting program; untested |
 | Example 6-18 | 111 | 125 | Kick PASS; VICE fixture PASS |
 | Example 6-19 | 114 | 128 | Kick PASS; VICE fixture PASS |
@@ -71,15 +71,15 @@ PDF extent: 316 pages. Printed-page numbers use the scan pagination offset verif
 | Example 7-2 | 121 | 135 | Kick PASS; VICE fixture PASS |
 | Example 7-3 | 122 | 136 | Kick PASS; VICE fixture PASS |
 | Example 7-4 | 123 | 137 | Kick PASS; VICE fixture PASS |
-| Example 7-5 | 124 | 138 | Location only; verification pending |
+| Example 7-5 | 124 | 138 | Kick PASS; VICE fixture PASS |
 | Example 7-6 | 125 | 139 | Kick PASS; VICE fixture PASS |
-| Example 7-7 | 126 | 140 | Location only; verification pending |
+| Example 7-7 | 126 | 140 | Kick PASS; VICE fixture PASS |
 | Example 7-8 | 127 | 141 | Kick PASS; VICE fixture PASS |
 | Example 7-9 | 128 | 142 | Kick PASS; VICE FAIL (see below) |
 | Example 7-10 | 129 | 143 | Kick PASS; VICE fixture PASS |
 | Example 7-11 | 129 | 143 | Kick PASS; VICE fixture PASS |
 | Example 7-12 | 130 | 144 | Kick PASS; VICE fixture PASS |
-| Example 7-13 | 131 | 145 | Location only; verification pending |
+| Example 7-13 | 131 | 145 | Kick PASS; VICE FAIL (see below) |
 | Example 8-1 | 136 | 150 | Instruction/calculation illustration; not standalone |
 | Example 8-2 | 136 | 150 | Kick PASS; VICE fixture PASS |
 | Example 8-3 | 137 | 151 | Kick PASS; VICE fixture PASS |
@@ -90,16 +90,16 @@ PDF extent: 316 pages. Printed-page numbers use the scan pagination offset verif
 | Example 8-8 | 143 | 157 | Kick PASS; VICE fixture PASS |
 | Example 8-9 | 144 | 158 | Kick PASS; VICE fixture PASS |
 | Example 8-10 | 144 | 158 | Kick PASS; VICE fixture PASS |
-| Example 8-11 | 145 | 159 | Location only; verification pending |
+| Example 8-11 | 145 | 159 | Kick PASS; VICE fixture PASS |
 | Example 8-12 | 147 | 161 | Kick PASS; VICE fixture PASS |
 | Example 8-13 | 148 | 162 | Kick PASS; VICE fixture PASS |
-| Example 8-14 | 149 | 163 | Location only; verification pending |
+| Example 8-14 | 149 | 163 | Kick PASS; VICE fixture PASS |
 | Example 9-1 | 155 | 169 | Instruction/calculation illustration; not standalone |
 | Example 9-2 | 159 | 173 | Kick PASS; VICE fixture PASS |
 | Example 9-3 | 163 | 177 | Instruction/calculation illustration; not standalone |
 | Example 9-4 | 166 | 180 | Kick PASS; VICE fixture PASS |
-| Example 9-5 | 172 | 186 | Location only; verification pending |
-| Example 9-6 | 175 | 189 | Location only; verification pending |
+| Example 9-5 | 172 | 186 | Kick PASS; VICE fixture PASS |
+| Example 9-6 | 175 | 189 | Kick PASS; VICE fixture PASS |
 | Example 10-1 | 186 | 200 | Kick PASS; VICE fixture PASS |
 | Example 10-2 | 186 | 200 | Kick PASS; VICE fixture PASS |
 | Example 10-3 | 187 | 201 | Kick PASS; VICE fixture PASS |
@@ -113,7 +113,7 @@ PDF extent: 316 pages. Printed-page numbers use the scan pagination offset verif
 | Example 10-11 | 197 | 211 | Location only; verification pending |
 | Example 10-12 | 198 | 212 | Kick PASS; VICE fixture PASS |
 | Example 10-13 | 199 | 213 | BASIC supporting program; untested |
-| Example 11-1 | 209 | 223 | Location only; verification pending |
+| Example 11-1 | 209 | 223 | Kick PASS; VICE fixture PASS |
 | Example 11-2 | 211 | 225 | Kick PASS; VICE fixture PASS |
 | Example 11-3 | 212 | 226 | Kick PASS; VICE fixture PASS |
 | Example 11-4 | 212 | 226 | Kick PASS; VICE fixture PASS |
@@ -122,15 +122,15 @@ PDF extent: 316 pages. Printed-page numbers use the scan pagination offset verif
 | Example 11-7 | 221 | 235 | Kick PASS; VICE fixture PASS |
 | Example 11-8 | 222 | 236 | BASIC supporting program; untested |
 | Example 11-9 | 223 | 237 | Kick PASS; VICE fixture PASS |
-| Example 12-1 | 231 | 245 | Location only; verification pending |
+| Example 12-1 | 231 | 245 | Kick PASS; VICE fixture PASS |
 | Example 12-2 | 235 | 249 | Kick PASS; VICE fixture PASS |
 | Example 12-3 | 236 | 250 | BASIC supporting program; untested |
-| Example 12-4 | 240 | 254 | Location only; verification pending |
-| Example 12-5 | 241 | 255 | Location only; verification pending |
+| Example 12-4 | 240 | 254 | Kick PASS; VICE fixture PASS |
+| Example 12-5 | 241 | 255 | Kick PASS; VICE fixture PASS |
 | Example 12-6 | 246 | 260 | Kick PASS; VICE fixture PASS |
 | Example 12-7 | 248 | 262 | Kick PASS; VICE fixture PASS |
-| Example 12-8 | 250 | 264 | Location only; verification pending |
-| Example 12-9 | 253 | 267 | Location only; verification pending |
+| Example 12-8 | 250 | 264 | Kick PASS; VICE PARTIAL — setup only |
+| Example 12-9 | 253 | 267 | Kick PASS; VICE PARTIAL — setup only |
 | Example 12-10 | 254 | 268 | BASIC supporting program; untested |
 | Example 12-11 | 254 | 268 | BASIC supporting program; untested |
 
@@ -241,3 +241,35 @@ Current disposition of all 129 numbered references: 56 tested assembly entry poi
 | 12-2 | PASS — byte match | PASS | Default emulated paddle input read $FF at $0002, CIA1 DDRA restored to original $FF. No physical paddle or swept analog fixture. |
 
 Current 129-reference disposition: 66 tested entry points (65 pass, 1 fail), 3 equivalent references, 22 instruction/calculation illustrations, 13 BASIC programs awaiting tokenizer/fixture tests, and 25 other references still pending. The remaining group includes indefinite-loop/interrupt/timer behavior, complex dependencies, physical I/O and keyboard controls. No source binaries or copyrighted code bodies were published.
+
+## Source-PDF analysis and verification — batch 4 (2027-01-01)
+
+23 more numbered source entry points were byte-compared in Kick Assembler 5.25 and exercised on VICE x64sc 3.9, including Appendix B CAI dependencies, actual CIA TOD/interrupt paths, indefinite-loop bounded checks, and documented VICE binary-monitor I/O Simulation on control port 2. Nineteen passed defined fixtures, two source defects were found (locally corrected variants passed), and two external CNT examples received setup-only tests. All discontiguous source segments assembled; count is numbered entry points, not independent binary files. No book source or binaries were published.
+
+| Example | Build | VICE | Observation |
+|---|---|---|---|
+| 4-13 | PASS — byte match | PASS | Original Appendix B GETTWO and DISPLAY assembled and linked. KERNAL input A5 and 3C gave result E1, displayed binary operands/result/flags, returned to caller. |
+| 5-8 | PASS — byte match | PASS | Actual CIA1 TOD set to 01:02:37; returned after printing low digit 7. Adjacent BASIC loop not run. |
+| 5-9 | PASS — byte match | FAIL | With CIA2 Port B=$FF and initial previous=$0A, first sample gave change=$05. Second identical sample falsely reported change/down=$F0 because the previous-state byte stores unmasked X. Local corrected consistent low-nibble storage yielded zero changes on second sample. Printed objective also says pins 0–4 although code masks only four bits. |
+| 5-10 | PASS — byte match | PASS | Original Appendix B keyboard/display linked; A5 AND 3C produced $24 and matching binary display. |
+| 6-3 | PASS — byte match | PASS | Actual CIA1 alarm set to 01:00:00.1, pending flags cleared first. AND polling waited ~104k emulated cycles then returned on alarm; actual clock matched alarm. |
+| 6-6 | PASS — byte match | PASS | Bounded forever-loop echo: KERNAL keyboard-buffer input A produced screen code $01 and consumed input. Expected loop continuation. |
+| 6-12 | PASS — byte match | PASS | Same actual fresh CIA1 alarm fixture as 6-3, BIT polling returned at programmed tenth-second alarm. |
+| 6-13 | PASS — byte match | PASS | Actual source linked to 6-12 and ran until TOD time/alarm reached 00:01:00.0; returned at 73,069,419 emulator stopwatch cycles (~70.9m elapsed from boot-ready; PAL fixture TOD set 60Hz). |
+| 6-14 | PASS — byte match | PASS | Bounded sprite loop: X remained $80, Y reached downward reversal $E5 then upward reversal $31 (one below comparison $32 by printed branch condition); sprite pointer $0D. No rendered shape fixture. |
+| 6-16 | PASS — byte match | PASS | VICE binary monitor I/O simulation held paddle-Y switch released then asserted bit 3 low; screen blanked ($D011 bit 4=0), DDRA=0, nonzero loop count at $FB/$FC recorded, screen and original DDRA=$FF restored. Input path confirmed; elapsed-time calibration not tested. |
+| 7-5 | PASS — byte match | PASS | Real 6-18/19 and 7-3/4 linked; keyboard input A5 echoed then reprinted A5, returned to the forever-loop branch. |
+| 7-7 | PASS — byte match | PASS | Real CIA1 time fixture 01:23:45.6 with original PRBYTE printed 01 23 45 06 in order, reached cursor repositioning loop. |
+| 7-13 | PASS — byte match | FAIL | Byte-matched source calls $C1C5, which VICE reached mid-instruction in Appendix B DISPLAY (actual WAITKY entry is $C1EF). Local corrected call reached loop branch after key X, A5 shifted to $4A; keyboard buffer empty, stack balanced. Source retained untouched. |
+| 8-11 | PASS — byte match | PASS | KERNAL buffered A,B,F1 ($85) stored bytes 41,42,85 at $4000–$4002 and returned with pointer $4002, as documented. |
+| 8-14 | PASS — byte match | PASS | Linked actual screen clearance, color, plot routines; first displayed ball at (4,1), screen $042C=$51, then right edge X=39 and left-move branch reached. Bounded animation test. |
+| 9-5 | PASS — byte match | PASS | Actual CIA1 IRQ and stock KERNAL dispatcher invoked installed $C100 handler; input A echoed, buffer empty, IRQ acknowledged and RTI returned to main loop with balanced stack. |
+| 9-6 | PASS — byte match | PASS | Actual IRQ handler stored keyboard A at $CF00; consumer printed 41; both FIFO pointers advanced to $CF01, IRQ vector installed, main loop resumed. |
+| 11-1 | PASS — byte match | PASS | VIC bank $8000 selected, screen/character pointers configured; screen code pattern 0–249 repeated through all four regions, sample color nibbles matched, setup reached intended forever-loop PC. Sampled cells and end boundary. |
+| 12-1 | PASS — byte match | PASS | VICE I/O Simulation on physical control port 2: active-low up+fire electrical input $0E printed binary 00001110; DDRA=$E0. Bounded one iteration. |
+| 12-4 | PASS — byte match | PASS | Simulated released fire input set PA0=1 ($DC00=$11), pressed fire cleared PA0 ($DC00=$00); DDRA=$EF. Physical electrical interface not tested. |
+| 12-5 | PASS — byte match | PASS | Simulated port-2 input low nibble A then 5 copied to CIA1 Port B low nibble A then 5; DDRA=$F0 and DDRB=$0F. Bounded loop. |
+| 12-8 | PASS — byte match | PARTIAL | Actual CIA2 Timer B initialized with latch $0008, CNT-transition mode, one-shot running, poll reached. Nine external positive-pulse fixture not applied; no return/underflow claimed. |
+| 12-9 | PASS — byte match | PARTIAL | Actual IRQ vector $C000 installed, CIA1 Timer A latch $FFFF stopped pending first pulse with IRQ enabled, CIA2 B CNT mode running and latch $0001. Source reached first CNT poll. No external pulse sequence or measurement-result validation. |
+
+**Current complete disposition of the 129 reference locators:** 89 assembly entry-point builds matched (84 VICE fixture passes, 3 failures with local corrections verified, 2 partial setup validations); 3 equivalent references; 22 non-standalone instruction/calculation illustrations; 13 BASIC support programs awaiting execution; 2 source entries remain untested (6-15 SID sweep and 10-11 song engine; no music data reconstructed). The three failures are 5-9, 7-9 and 7-13. Existing repository source files are unchanged.
