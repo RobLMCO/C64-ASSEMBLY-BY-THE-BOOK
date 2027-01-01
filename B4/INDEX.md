@@ -191,3 +191,31 @@ Additional printed chapter 4 examples and chapter 5–7 programs were reviewed a
 | 7.12 | 124 | PASS | Preserves X on stack; accepts/prints ABCD, leaves E queued; stack balanced on return. |
 
 The Dr. Watson assembler/monitor's original cassette UI, visual color timing and BASIC wrappers were not certified. Chapter 8 remains under review and its existing locator-only status must not be interpreted as a pass.
+
+## Source-page execution review (2027-01-01; batch 4)
+
+Chapter 8 and its printed appendix solution have now been examined against the original 243-page PDF, with ambiguous operands verified on page images. Eighteen original 6510 units/variants were built in Kick Assembler 5.25 and exercised in VICE x64sc 3.9 PAL using stock C64 BASIC/KERNAL ROMs. Nine passed the stated checks and nine reproducibly failed some stated behavior. Where the book prints an incorrect I/O-space call, VICE was stopped at the actual wrong destination to prevent arbitrary execution. Separate local corrections passed; no original code or generated binaries are published.
+
+| Program | PDF | Kick | VICE observation |
+|---|---:|---|---|
+| 8.1 | 129 | PASS | PASS, BRK-handler fixture: $0400=$5A/color 1, real ROM dispatcher reached RAM BRK vector destination $C900. Historical Dr. Watson monitor itself not certified. |
+| 8.2 | 132 | PASS | FAIL color claim: $0400=$80, V set, C clear, but color 0 rather than stated white. Source stores A into color RAM even after setting X=1. Local color-store correction retained overflow and produced color 1. |
+| 8.3 / 8.3a | 134 / 135 | PASS, both variants | FAIL general claim: 152 and 255 correct; 109 rendered bytes $31/$4A/$35, input 9 rendered space/$4A/$35. Both loops use threshold 9, causing subtraction underflow when last digit is 9. Local threshold correction to 10 produced 109 and space/09 correctly and preserved sample results. Existing hundreds cell is not cleared for values below 100. |
+| 8.4 | 138 | PASS | PASS: independent integer variable fixture 1400 -> FAC $8B/$AF/0/0/0/0 through real ROM. |
+| 8.5 | 138 | PASS | PASS: packed 2000 fixture loaded into AFAC, FAC stayed at 1. |
+| 8.6b | 139 | PASS | PASS, FAC-preserving RTS fixture; interactive BASIC USR driver not executed. |
+| 8.7 | 140 | PASS | PASS: six actual FAC bytes copied to $0591–$0596, all six color nibbles 1. |
+| 8.9 | 141 | PASS | PASS: ROM conversion of 1400 then actual six display bytes $8B/$AF/0/0/0/0 and color 1. |
+| 8.11 | 143 | PASS | PASS: packed 2000 loaded into FAC, screen $8B/$FA/0/0/0/$7A, all six colors 1. |
+| 8.13 | 164 | PASS | FAIL: printed addresses $DA8C/$DBFC are I/O, not BASIC ROM; stopped at $DA8C. Local correction to $BA8C/$BBFC preserved first FAC snapshot of 1, then copied AFAC=2000 into FAC and second row. |
+| 8.15 | 146 | PASS | FAIL: actual ROM entry $BBC7 saved FAC=1400 at $005C, left destination $0384–$0388 unchanged. Local AFAC-to-FAC transfer and pointer-based store at $BBD0 saved expected packed AFAC=2000 at $0384. |
+| 8.16 | 146 | PASS | PASS: loaded packed 2000 at $0384 into AFAC. |
+| 8.18 (additional) | 147 | PASS | FAIL: source writes low destination pointer to decimal 72 instead of 73, and invokes wrong $BBC7 entry. Stored 1 remained instead of 5; adding FAC=3 gave 4. Local pointer and ROM-entry corrections stored 5 and produced 8. |
+| 8.19 (part, additional) | 147 | PASS | FAIL: printed $D853 reached I/O instead of subtraction routine. Corrected fragment $B853, isolated ROM fixture 5−3=2. |
+| 8.20 (part, additional) | 148 | PASS | FAIL: printed $DB12 reached I/O. Corrected $BB12 fixture returned FAC corresponding to 5÷3 = 1.66667. |
+| 8.21 (part, additional) | 148 | PASS | FAIL: printed $DF7B reached I/O. Corrected $BF7B fixture returned FAC=125 for 5³. |
+| 8.22 | 148 | PASS | PASS: natural log of 1 returned zero FAC exponent via actual ROM routine. |
+
+The BASIC-only drivers/POKE data 8.8, 8.10, 8.12, 8.14, 8.17 and 8.23 were classified, not assembled. The 8.17 BASIC driver additionally prints POKE 1/2 instead of USR vector addresses 785/786; this was confirmed by visual inspection, but the BASIC driver was not executed. Interactive BASIC wrappers and arbitrary inputs beyond stated fixtures have not been certified.
+
+Cumulative source review across four batches: **81 original units/variants attempted; 70 pass, 11 fail**, including one earlier listing that failed historical assembly as printed. Counts exclude BASIC/data-only entries and separate locally corrected variants. All existing chapter 1–8 assembly anchors have now received a disposition. Exercise solutions not indexed and the original cassette interface may contain additional material still to review. 
