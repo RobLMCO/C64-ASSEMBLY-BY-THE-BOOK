@@ -36,3 +36,20 @@ BASIC extension reference for graphics, sprites, controller input and general so
 Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+## Source-page classification (2027-01-01)
+
+Verified source: super-expander-64-manual.pdf; 76 physical PDF pages; SHA-256 `fa3f236c3c04900913bf4083624bfcd7418be0d025a29dba5df2a27eed0d3a4d`. All eight indexed non-music candidate pages reviewed in the PDF text layer:
+
+| PDF page | Disposition |
+|---:|---|
+| 14 | GRAPHIC/RGR display-mode examples, extended BASIC |
+| 16 | RCLR color examples, extended BASIC |
+| 25 | Text on graphics screen, extended BASIC |
+| 28 | Shape placement/merging, extended BASIC |
+| 35 | Sprite attribute reference and examples, extended BASIC |
+| 41 | Sprite collision reference and examples, extended BASIC |
+| 43 | Paddle input examples, extended BASIC |
+| 44 | Light-pen input examples, extended BASIC |
+
+**Kick Assembler / VICE assembly test: N/A (0 eligible units in these eight anchors).** These examples use cartridge-specific BASIC commands/functions, not 6510 assembly. Execution would require a lawfully supplied compatible Super Expander 64 cartridge image and the appropriate VICE configuration; no cartridge ROM was fetched or test performed. No music or sound examples included in this review. Text-layer coverage was 73/76 pages; no claim is made about unseen noncandidate material.
