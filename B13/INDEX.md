@@ -28,3 +28,19 @@ Scanned the existing PDF text layer on all 292 pages; 4 pages yielded no text (i
 Kick Assembler 5.25; VICE x64sc 3.9. Source commit: `486b9d62eb2fb62e1c4a33cecc4372c9b85b9ab2`. **Not applicable — index only.** No tracked ASM or BASIC source file exists in this folder at the tested commit. Each printed-page/PDF-page/section/candidate listing here remains a reference locator, not a runnable or verified program; no assembler or emulator result is claimed for it.
 
 [Full validation report and build hashes](../DEMO_VALIDATION.md).
+
+## Source-PDF review and local verification (2027-01-01)
+
+Reviewed all 20 indexed candidate pages in the 292-page PDF (SHA-256 `879aa5ea7a3629f53b2184f902bd0d9c98e009566556934c1ba98f2b89d3b92f`), following continuations on pp. 207 and 164 where relevant. This is an address-map reference, not a collection of individually numbered assembly listings. The tests below are of the actual source routines, kept local; independent harnesses supply entry/exit points, memory banking and test inputs. All four assembled with Kick Assembler 5.25 and passed the specific checks in PAL VICE x64sc 3.9. Three DATA-encoded examples remain pending; BASIC-only examples were classified, not executed.
+
+| Printed page(s) | PDF page(s) | Unit | Kick 5.25 | VICE 3.9 | Verified observation/limit |
+|---|---|---|---|---|---|
+| 41 | 55 | F1 quote/insert-mode escape installer and keyscan hook (BASIC DATA) | PASS — 42 bytes match printed values | PASS | Installer updated $028F–$0290 to $036B and preserved prior vector; direct hook fixture with key code 4 cleared flags $C7/$D4/$D8, code 5 preserved them. The full BASIC loader and physical keyboard IRQ path were not exercised. |
+| 137 | 151 | Raster high-bit wait, two-instruction fragment | PASS | PASS | A test-only RTS reached return at raster line 256, accumulator $9B. This verifies the stated off-screen wait condition on PAL. |
+| 192–193 | 206–207 | Character-ROM to RAM copy (BASIC DATA) | PASS — 33 bytes match printed values | PASS | Entire $D000–$DFFF character ROM copied into RAM at $F000–$FFFF; a separate machine-code comparison of all 4,096 bytes matched; memory mapping restored to $37. Full BASIC visual demonstration not exercised. |
+| 192–193 | 206–207 | Restore-screen-pointer NMI hook (BASIC DATA) | PASS — 10 bytes match printed values | PASS | Direct hook fixture preserved A=$7A, restored screen pointer $0288 to $04 and chained through saved vector. Physical RESTORE/NMI sequence not exercised. |
+| 60–61 | 74–75 | 64word BASIC-token keyboard hook (BASIC DATA) | Pending | Pending | Requires full loader relocation and keyboard fixtures. |
+| 138–139 | 152–153 | Raster color chart (BASIC DATA) | Pending | Pending | Requires timed visual/raster fixture; infinite display loop. |
+| 150–151 | 164–165 | Mixed graphics modes/IRQ (BASIC DATA) | Pending | Pending | Requires raster-interrupt setup and visual fixture. |
+
+**Other indexed pages:** 28, 34, 67–68, 71, 96, 143, 145, 148, 155, 158 and 214 contain BASIC examples rather than standalone 6510 mnemonic assembly; none are marked as assembled. The page 151 BASIC portion is likewise separate from its raster-wait fragment. The four passing units are not a claim that every machine-code example elsewhere in the book has been tested.
