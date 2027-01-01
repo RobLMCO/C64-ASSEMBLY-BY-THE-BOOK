@@ -49,33 +49,35 @@ The source review includes distinct language and edition variants within their p
 
 The B6 procedure has now been applied to all 23 other reference-title indexes with results recorded in each. The following is a **checkpoint, not whole-book certification**. Testing used Kick Assembler 5.25 and PAL VICE x64sc 3.9; original mnemonic source was adapted privately where necessary, and printed object-byte DATA payloads were separately packaged and checked. Each index specifies source page, actual observations, prerequisites and scope. A pass is a bounded, documented functional or expected diagnostic check; a partial result records a narrower component check. The defects/discrepancies column includes original assembly failures and runtime or documentation-objective failures, not local corrected retests. No source bodies, binaries, or private PDF links were published.
 
-**This batch (excluding previously tested B6): 331 machine-code test units/variants attempted, 286 passes, 38 defects/discrepancies, 7 partial/limited. In addition, four printed B1 BASIC examples passed tokenizer and SID-register checks.** These totals count test units per book (including fragments and variants), not unique numbered listings across books; some books repeat examples or include separate BASIC hosts. Corrections are not included in original-unit counts. B6 separately had 11 units (10 pass, one defect with correction). Three books had no eligible native assembly units in their reviewed anchors. Unreviewed/non-executable material is not counted as a failure or a pass.
+**Initial batch (excluding previously tested B6): 331 machine-code test units/variants attempted, 286 passes, 38 defects/discrepancies, 7 partial/limited. In addition, four printed B1 BASIC examples passed tokenizer and SID-register checks.** These totals count test units per book (including fragments and variants), not unique numbered listings across books; some books repeat examples or include separate BASIC hosts. Corrections are not included in original-unit counts. B6 separately had 11 units (10 pass, one defect with correction). Three books had no eligible native assembly units in their reviewed anchors. Unreviewed/non-executable material is not counted as a failure or a pass.
 
-| Book | Test units | Pass | Defect / discrepancy | Partial | Scope and remaining work |
+**Continuation checkpoint (January 1):** 82 additional original native machine-code units/variants attempted across B2–B4, B12–B15, B18, B20 and B23. The updated cumulative machine-code totals, including B6, are **424 attempts, 356 scoped passes, 60 original defects/discrepancies, 8 partial or limited**. Changes from the preceding checkpoint are +82 attempts, +60 passes, +21 defects, +1 partial (net; B18 upgrades an earlier partial to a scoped pass). In addition, six B16 BASIC hosts were actually executed (3 scoped passes, 2 initial-position discrepancies with local corrections, 1 analog-input partial), and the existing B6 wedge passed its full BASIC-interpreter integration retest. The four earlier B1 BASIC tests and six B16 host tests are not counted in the native totals. B20's 27 integrated dispatcher scenarios are not individual listings or extra unit counts. The next batch will continue feasible remaining nonmusic native code rather than repeat completed tests.
+
+| Book | Cumulative test units | Pass | Defect / discrepancy | Partial | Scope and remaining work |
 |---|---:|---:|---:|---:|---|
 | [B1](./B1/INDEX.md) | 4 | 4 | 0 | 0 | BASIC tokenization; 84 numbered captions, 80 still unexecuted; printed 1-1 passes; existing repository transcription differs. |
-| [B2](./B2/INDEX.md) | 66 | 65 | 1 | 0 | 66 opcode-matched entry points; 38 untested references (13 BASIC support + 25 others); 3 equivalents and 22 non-executable illustrations. |
-| [B3](./B3/INDEX.md) | 31 | 25 | 4 | 2 | 69 candidate anchors reviewed; complete graphics, interactive and other larger programs pending. |
-| [B4](./B4/INDEX.md) | 63 | 61 | 2 | 0 | Chapters 1–7; 7.8 intended diagnostic; 6.6 limited traversal; chapter 8 pending. |
+| [B2](./B2/INDEX.md) | 89 | 84 | 3 | 2 | All 129 locators dispositioned; 13 BASIC support, two excluded SID/music units, two external CNT setup-only; 3 equivalents, 22 illustrations. |
+| [B3](./B3/INDEX.md) | 36 | 27 | 7 | 2 | NAME GAME and graphics programs tested; remaining SHOWCHRS variants, larger sprite programs; music excluded. |
+| [B4](./B4/INDEX.md) | 81 | 70 | 11 | 0 | All indexed chapter 1–8 assembly anchors dispositioned; corrected ROM calls; BASIC drivers and exercises not integrated. |
 | [B5](./B5/INDEX.md) | 26 | 25 | 1 | 0 | Includes full raster demo, plotting, macros and movement checks; C5/C10/C24 integration and library routines pending. |
-| [B6](./B6/INDEX.md) | 11 | 10 | 1 | 0 | Prior B6 verification; 22 candidate pages reviewed; one corrected AND routine. |
+| [B6](./B6/INDEX.md) | 11 | 10 | 1 | 0 | Full printed BASIC command-wedge driver now passes in actual interpreter; Supermon DATA generator remains separate. |
 | [B7](./B7/INDEX.md) | 2 | 1 | 1 | 0 | Macro fragment tests; comparison condition corrected; incomplete fragment not executable. |
 | [B8](./B8/INDEX.md) | 7 | 7 | 0 | 0 | Macro mechanisms tested; unavailable table and string-print dependencies pending. |
 | [B9](./B9/INDEX.md) | 5 | 4 | 1 | 0 | Includes actual 1541 file output; cursor-coordinate defect corrected; tape loader pending. |
 | [B10](./B10/INDEX.md) | 2 | 2 | 0 | 0 | Two tutorial variants; cartridge monitor/ROM not tested. |
 | [B11](./B11/INDEX.md) | 18 | 10 | 8 | 0 | 86 anchors classified; C64/portable 6502 mnemonic and DATA units; other computers and larger utilities separate. |
-| [B12](./B12/INDEX.md) | 14 | 10 | 4 | 0 | 65 anchors reviewed; remaining peripheral, IRQ and tape/disk fixtures pending. |
-| [B13](./B13/INDEX.md) | 4 | 4 | 0 | 0 | One mnemonic fragment and three DATA object routines; three other DATA examples pending. |
-| [B14](./B14/INDEX.md) | 9 | 7 | 2 | 0 | 130-anchor first-pass review; large graphics/IRQ/disk/sound integration pending. |
-| [B15](./B15/INDEX.md) | 42 | 36 | 6 | 0 | Partial sweep of 207 anchors/146 potential captions; 5 corrected variants passed; longer examples pending. |
-| [B16](./B16/INDEX.md) | 11 | 6 | 2 | 3 | Byte-exact DATA payloads; BASIC/game host tests pending; two fire-flag issues. |
-| [B17](./B17/INDEX.md) | 4 | 3 | 1 | 0 | One printed assembly failure; corrected SAVE verified only at KERNAL entry, not actual tape writing. |
-| [B18](./B18/INDEX.md) | 10 | 6 | 2 | 2 | 56 anchors classified; mnemonic and DATA units; New BASIC, Moving Maze, MLX editor and Sketchpad integrations pending. |
+| [B12](./B12/INDEX.md) | 25 | 19 | 6 | 0 | Additional KERNAL, printer/serial and 1541 checks; cassette setup failures; raw serial and physical devices pending. |
+| [B13](./B13/INDEX.md) | 7 | 6 | 1 | 0 | All seven identified units bounded-tested; live raster IRQ passes, token-hook restoration defect locally corrected. |
+| [B14](./B14/INDEX.md) | 12 | 9 | 3 | 0 | Live raster/16-sprite IRQ and printer tests; original-address printer passes, relocation claim fails; longer graphics/CHRGET pending. |
+| [B15](./B15/INDEX.md) | 53 | 46 | 7 | 0 | Exact new ROM copy and scroll payloads; scroll-right defect corrected; remaining nonmusic source candidates and hosts. |
+| [B16](./B16/INDEX.md) | 11 | 6 | 2 | 3 | Six additional original BASIC hosts exercised separately (3 pass, 2 discrepancy, 1 partial); machine-code totals unchanged. |
+| [B17](./B17/INDEX.md) | 4 | 3 | 1 | 0 | Original SAVE has missing X and wrong KERNAL call; corrected real 1541 disk variant passed; tape untested. |
+| [B18](./B18/INDEX.md) | 14 | 10 | 3 | 1 | New BASIC, Maze IRQ, MLX disk helpers and Sketchpad disk roundtrip verified; relocation issue and partial UI noted. |
 | [B19](./B19/INDEX.md) | 1 | 1 | 0 | 0 | Shared demonstration across German/Italian manuals; cartridge-specific functionality not tested. |
-| [B20](./B20/INDEX.md) | 8 | 5 | 3 | 0 | Pascal/6510 routines; full compiler, graphics and caller integration not verified. |
+| [B20](./B20/INDEX.md) | 9 | 5 | 4 | 0 | One added original full graphics package fails syntax; normalized integration tested in 27 scenarios (19 pass, 2 observations, 6 fail); local fixes verified. |
 | [B21](./B21/INDEX.md) | — | — | — | — | 40 anchors classified as C/reference, not native assembly; separate compiler required. |
 | [B22](./B22/INDEX.md) | — | — | — | — | 8 anchors classified as extended BASIC/reference; cartridge-specific execution not tested. |
-| [B23](./B23/INDEX.md) | 8 | 8 | 0 | 0 | C64 macro mechanisms tested; C128/PRIMM and unavailable original macro body excluded. |
+| [B23](./B23/INDEX.md) | 11 | 11 | 0 | 0 | 60 pages reviewed; extra hybrid output, conditional assembly and indirect JMP guard pass; C128/proprietary dependencies excluded. |
 | [B24](./B24/INDEX.md) | — | — | — | — | 53 candidate anchors across two editions classified as BASIC/reference; no native assembly test claimed. |
 
-The earlier December 31 report covers existing repository source files only; the January 1 tests additionally exercise book examples in the private test environment. In particular B1's printed Program 1-1 passed; the existing repository transcription omits its volume-enable statement and remains unchanged. Existing executable files were not changed in this pass. Further testing of the explicitly pending items and larger integrations is required; no candidate page count is presented as a passed listing count.
+The earlier December 31 report covers existing repository source files only; the January 1 tests additionally exercise book examples in the private test environment. In particular B1's printed Program 1-1 passed; the existing repository transcription omits its volume-enable statement and remains unchanged. Existing executable files were not changed in these passes. Additional feasible nonmusic tests and larger integrations remain; no candidate page count is presented as a passed listing count.
