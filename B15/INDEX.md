@@ -277,3 +277,18 @@ The same source PDF SHA-256 was rechecked after download. Eleven new non-music o
 | 373 / 383 | 12-18 Scroll Left | PASS, 63 bytes | PASS: all 975 defined interior screen bytes/nibbles matched the following column; no writes beyond visible screen. New edge column excluded as book leaves its contents undefined. |
 
 **Cumulative B15:** 53 original distinct units/payloads built and exercised, 46 pass their specified fixtures, 7 demonstrate defects/discrepancies. Six private correction variants pass their targeted retests. Source 8-5's repeated ROM-copy payload was not counted again. Further review remains for the unverified original hosts, graphics DATA bodies after these examples, original disk/tape controls, other non-music instruction fragments, and pages with incomplete OCR. Music-specific material is excluded. No source bodies or binaries were published.
+
+
+## Additional private-source object-code verification — 2027-01-01 (batch 4)
+
+The privately supplied 629-page source PDF checksum was reconfirmed. Three additional nonmusic DATA payloads were built byte-exactly at the printed load addresses with Kick Assembler 5.25 and tested with PAL VICE x64sc 3.9. Tests invoke machine-code entries rather than full BASIC display loops.
+
+| Printed / PDF page | Original program | Kick | Actual VICE result |
+|---|---|---|---|
+| 422 / 432 | 12-36 Vertical Motion | PASS, 26 bytes | PASS (bounded interior): with 80 sequential bytes, first entry shifted destination indices 1–78 from 0–77; last byte remained unchanged. Second entry shifted indices 0–78 from 1–79. The book notes endpoint cleanup may be required. Guard byte immediately beyond the 80-byte area remained AA in second fixture. |
+| 423 / 433 | 12-37 Horizontal Motion | PASS, 28 bytes | **FAIL** for full shift: on 80 bytes initially 81, first eight became 40 and subsequent bytes became C0 as expected, except final byte at $344F stayed 81. Printed X bound excludes last byte. A private comparison-bound correction from 79 to 80 produced 40 for all eight initial bytes and C0 for all remaining 72. |
+| 535 / 545 | 16-2 ML Joystick Routine | PASS, 21 bytes | **DISCREPANCY:** with emulated CIA port directions configured for controlled fixtures, idle FF/FF returned zero in both joystick bytes and status. Inputs EE/7F (port A/B) returned port-1 byte 80, port-2 byte 11 and status 91; high port-B bit is not a joystick bit, but source does not mask it. A private five-bit mask correction returned 00/11, status 11 in same fixture. Physical joystick operation and keyboard scanning clashes not tested. |
+
+The vertical motion check is an interior-copy fixture, not visual certification. The horizontal and joystick corrections were independently checked, but are not new original units. The IRQ polling payload was additionally packaged into a byte-checked PRG; asynchronous runtime test did not complete and is not included in these counts or characterized as a source defect.
+
+**Cumulative B15:** 56 original distinct units/payloads built and functionally exercised; 47 scoped passes, 9 defects/discrepancies. Two further correction variants passed targeted tests. No source bodies or binaries were published.
