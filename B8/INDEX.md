@@ -54,3 +54,8 @@ All seven candidate pages reviewed from the 122-page source scan (SHA-256 `aeb7d
 | 79 (69) | Move macro with indirect-indexed and immediate-indexed calls | PASS: copied $45 and wrote $03 to indexed target; fixture supplied pointer/addresses |
 
 Seven distinct test units passed assembly and actual VICE functional checks. PDF 75 contains a reused-label fragment dependent on unspecified tables and subroutine; not executed. PDF 79's string-print macro relies on an unspecified SENDMSG implementation and embedded-string return convention; not assembled as a complete program. No original program bodies or binaries published.
+
+
+### Downloadable source publication — 2027-01-01 ET
+
+[Actual assembly files and verification results](source/README.md). Published 7 original native test units with the owner's confirmed redistribution permission. Kick Assembler 5.25 assembled all files; VICE x64sc 3.9 retested 7 original passes. Historical private-source statements describe the earlier verification campaign.

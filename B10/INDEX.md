@@ -45,3 +45,8 @@ Reviewed the indexed candidate PDF page 3, neighboring tutorial pages 2–4 and 
 | 4 | Continuous-print modification | PASS: three complete loop iterations observed at breakpoint; screen showed HI.HI.HI. |
 
 Two distinct variants assembled and exercised. Page 2 describes registers; pages 5–7 primarily describe monitor commands, not additional complete standalone code. The cartridge's own BRK/RESTORE handling and monitor interface were not tested; VICE monitor breakpoints substituted for HESMON stop control. No original code bodies or binaries published.
+
+
+### Downloadable source publication — 2027-01-01 ET
+
+[Actual assembly files and verification results](source/README.md). Published 2 original native test units with the owner's confirmed redistribution permission. Kick Assembler 5.25 assembled all files; VICE x64sc 3.9 retested 2 original passes. Historical private-source statements describe the earlier verification campaign.

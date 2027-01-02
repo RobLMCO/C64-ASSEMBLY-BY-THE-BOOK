@@ -48,3 +48,8 @@ Reviewed all four indexed candidate pages (14, 22, 61, 62), plus printed-page 15
 | 24 (16) | Local correction, branch on carry clear | PASS | PASS: same inputs yielded 1/0/0 |
 
 Two distinct original executable fragments tested; one works, one has a tested correction. PDF 14 gives isolated addressing/literal syntax; 61–62 are opcode tables, not executable routines. PDF 23 describes macro naming/storage syntax. PDF 63–64 is an incomplete assembler-output excerpt with missing symbols and continuation; not independently executable. Macro syntax was adapted to Kick or expanded; the original assembler's macro parser was not tested. No source bodies or binaries were uploaded.
+
+
+### Downloadable source publication — 2027-01-01 ET
+
+[Actual assembly files and verification results](source/README.md). Published 2 original native test units and 1 separately identified corrected variant with the owner's confirmed redistribution permission. Kick Assembler 5.25 assembled all files; VICE x64sc 3.9 retested 1 original passes, 1 original defect and a passing corrected variant. Historical private-source statements describe the earlier verification campaign.

@@ -48,3 +48,8 @@ Reviewed all nine indexed candidate pages (33, 36, 38, 40, 41, 43, 50, 51, 53), 
 | 50–52 (46–48) | Custom object-output routine | PASS | PASS: actual emulated 1541 sequential file contained `3412A9FF8D0004` for supplied start address $1234 and bytes $A9 $FF $8D $00 $04; KERNAL open/output/close exercised with synthetic assembler buffer fixture. Standalone hex formatter also yielded 00A5FF on screen. |
 
 Five original assembly units tested: four passed, one failed intended behavior with correction tested. PDF 43 repeats the macro output with listing suppression; PDF 53 is a separate BASIC tape loader and SYMPRINT description (not independently tested). The original assembler callback invocation and tape loader were not exercised; output was verified on a real emulated 1541 disk image, not cassette. Original tool-specific directives adapted to Kick. No book source/binary bodies uploaded.
+
+
+### Downloadable source publication — 2027-01-01 ET
+
+[Actual assembly files and verification results](source/README.md). Published 5 original native test units and 1 separately identified corrected variant with the owner's confirmed redistribution permission. Kick Assembler 5.25 assembled all files; VICE x64sc 3.9 retested 4 original passes, 1 original defect and a passing corrected variant. Historical private-source statements describe the earlier verification campaign.
