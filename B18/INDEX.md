@@ -146,3 +146,7 @@ The previously counted Moving Maze scoped pass is reclassified as a documentatio
 ## Actual source publication — batch 1 (2027-01-02)
 
 [Downloadable source and verification notes](source/README.md): nine original source files covering eight historical units, two corrections; all eleven assembled using Kick Assembler 5.25 and retested using VICE 3.9. Seven original files pass scoped checks, two reproduce defects, and both corrections pass. Prior private test counts above remain historical; six historical units are still awaiting publication.
+
+## Actual source publication — batch 2 (2027-01-02)
+
+[Six remaining historical units and seven additional assembly source files](source/README.md) have now been published and assembled/retested. Source publication for the fourteen historically tested B18 units is complete (15 originals and three corrected variants, all assembled). Fresh checks cover the actual BASIC tokenizer dispatch, Sketchpad startup/plot/erase, a whole synthetic 1541 sequential SAVE/LOAD round trip, actual Moving Maze IRQ, and original/corrected MLX disk I/O. Moving Maze's previously observed documentation discrepancy remains without speculative correction; the full Sketchpad interactive UI remains partial. Historical test totals are unchanged.

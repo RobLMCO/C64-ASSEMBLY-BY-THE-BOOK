@@ -92,4 +92,4 @@ The earlier December 31 report covers existing repository source files only; the
 The owner has confirmed redistribution permission. Actual book-source files are now being added separately from the earlier test indexes and independent demonstrations. [Source publication tracker](SOURCE_PUBLICATION.md) distinguishes the published files and retests from the prior 497 private test units. Start with [B6 actual .asm files](B6/source/README.md).
 
 
-B18 source publication is underway: [first batch and fresh verification notes](B18/source/README.md).
+B18 source publication for its 14 historical native units is complete: [15 originals, three corrected variants, and fresh verification notes](B18/source/README.md).
