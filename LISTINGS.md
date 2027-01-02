@@ -93,3 +93,5 @@ The owner has confirmed redistribution permission. Actual book-source files are 
 
 
 B18 source publication for its 14 historical native units is complete: [15 originals, three corrected variants, and fresh verification notes](B18/source/README.md).
+
+B16 source publication for all 11 historical native units is complete: [11 originals, two corrected entry variants, and fresh verification notes](B16/source/README.md).
