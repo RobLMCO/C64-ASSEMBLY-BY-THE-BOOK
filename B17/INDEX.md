@@ -46,3 +46,7 @@ Reviewed all three indexed candidate pages (PDF 9, 10 and 16), plus adjacent pag
 ### SAVE follow-up (2027-01-01)
 
 Actual ROM readback in VICE confirms $FFD8 jumps to $F5DD (SAVE) and $FFDB to $F6E4 (SETTIM). Corrected both printed defects locally: the missing X index and the wrong KERNAL entry. A controlled disk variant retained the routine logic, changing only the device to 8 and range to the synthetic five-byte fixture $5000–$5004. Kick Assembler 5.25 assembled it; VICE x64sc 3.9 executed the real KERNAL SAVE with carry clear. The disposable 1541 D64 file was then independently extracted and contained the correct two-byte load address $5000 followed by all five fixture bytes. **Corrected disk variant PASS; original printed routine remains FAIL.** Source device 1 tape transport was not tested. No new unit counted and no corrected listing or binary published.
+
+## Published source and retest (2027-01-02)
+
+[Actual Kick Assembler source files and verification evidence](source/README.md). Four original units and one corrected SAVE variant; three originals pass, original SAVE fails assembly; corrected entry and actual adapted disk write verified. The earlier publication restrictions in the historical checkpoints describe the status at those dates; the owner has since confirmed redistribution permission. No original book scans, ROMs or generated binaries are included.

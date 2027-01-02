@@ -74,3 +74,7 @@ Three additional testable assembly mechanisms were found in the newly inspected 
 Other newly inspected pages do not establish further independently runnable native C64 units: PDF 29–30 describes C128 relocated-zero-page register and callback integration, 46–47 requires Buddy's proprietary BUDDYSYMS/MESSAGE/NEWLINE and assembler state, 51 illustrates overlapping temporary labels with placeholder instructions rather than a defined callable program, 59–65 describes editor/disassembler tooling and externally supplied source, and 66 is an addressing-width example. Short syntax fragments elsewhere are references, not executable listings.
 
 **Cumulative B23:** 11 source test units (8 previous + 3 newly tested) assembled and passed their scoped VICE checks. Original Buddy assembler, C128 examples, separately supplied macros and source files remain untested. No original source, derivative listing or binary has been committed.
+
+## Published source and retest (2027-01-02)
+
+[Actual Kick Assembler source files and verification evidence](source/README.md). All eleven original native units pass their scoped checks. The earlier publication restrictions in the historical checkpoints describe the status at those dates; the owner has since confirmed redistribution permission. No original book scans, ROMs or generated binaries are included.

@@ -51,3 +51,7 @@ Both editions were independently checked: German (60 PDF pages) selected develop
 | Remaining reviewed monitor anchors | Monitor syntax, data displays, isolated instruction/BRK illustrations | Not executable programs. |
 
 **Summary:** one distinct executable machine-code sample shared by both editions, assembled and functionally tested successfully on stock PAL C64 emulation. Cartridge-specific behavior and ROM were not tested. No original code, ROM or binary has been published.
+
+## Published source and retest (2027-01-02)
+
+[Actual Kick Assembler source files and verification evidence](source/README.md). One shared sample from both editions passes on stock C64. The earlier publication restrictions in the historical checkpoints describe the status at those dates; the owner has since confirmed redistribution permission. No original book scans, ROMs or generated binaries are included.
