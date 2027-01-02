@@ -142,3 +142,7 @@ The original three native payloads (PDF 209–213; 1,363 bytes across $C000/$C30
 * **DISCREPANCY, documented fuel rate:** after the first neutral update, successive groups of updates were approximately 29–30 per emulated second, on both tested TV standards, not the printed 60 units/second with fire released. The PAL 16-interval total was approximately 526,000 cycles, with one fuel unit consumed per update; the IRQ threshold halves the normal update frequency. The right+fire transition doubled that observed rate as documented, to approximately 60 per second. A retiming correction was not applied.
 
 The previously counted Moving Maze scoped pass is reclassified as a documentation discrepancy, not a new assembly unit. Full BASIC loader, randomized wall generation, physical controller, collision rendering, and Shuttle Escape linkage remain unverified. **Current cumulative B18: 14 distinct native units, 9 scoped passes, 4 defects/discrepancies, 1 partial.**
+
+## Actual source publication — batch 1 (2027-01-02)
+
+[Downloadable source and verification notes](source/README.md): nine original source files covering eight historical units, two corrections; all eleven assembled using Kick Assembler 5.25 and retested using VICE 3.9. Seven original files pass scoped checks, two reproduce defects, and both corrections pass. Prior private test counts above remain historical; six historical units are still awaiting publication.
