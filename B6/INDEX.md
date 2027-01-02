@@ -98,3 +98,8 @@ The printed BASIC menu (p. 139, PDF 152) and complete native file routine (pp. 1
 | Corrected disk → disk | PASS | Local variable substitution in the OPEN filename expression created separate OUT SEQ. The independently extracted nine bytes matched IN exactly; input still unchanged, and all files closed. |
 
 The tape output expression uses the same wrong filename variable, identified by visual review, but the tape transport was not executed. This is one additional BASIC host integration with a reproduced output-path discrepancy and a successful local correction; the prior native file-transfer loop passes and B6 native totals remain **11 attempted, 10 pass, 1 defect**. The Supermon generator's seven source pages (PDF 260–266) were re-rendered and OCR'd; most DATA rows contained recognition ambiguity, and the complete generator was not reconstructed or executed. No original source or binaries were published.
+
+
+### Downloadable book source — 2027-01-01
+
+[Actual assembly files, correction, and verification evidence](source/README.md). The eleven original native units have now been published with the owner’s confirmed redistribution permission, plus the separately identified corrected AND-loop variant. All twelve assemble with Kick Assembler 5.25; ten of eleven original units pass the new bounded VICE retests, the original AND loop fails as printed, and the correction passes. Earlier historical statements about private-only source reflect the earlier campaign.

@@ -85,3 +85,8 @@ The B6 procedure has now been applied to all 23 other reference-title indexes wi
 | [B24](./B24/INDEX.md) | — | — | — | — | 53 candidate anchors across two editions classified as BASIC/reference; no native assembly test claimed. |
 
 The earlier December 31 report covers existing repository source files only; the January 1 tests additionally exercise book examples in the private test environment. In particular B1's printed Program 1-1 passed; the existing repository transcription omits its volume-enable statement and remains unchanged. Existing executable files were not changed in these passes. Remaining limitations are identified above and in each index; no candidate page count is presented as a passed listing count.
+
+
+## Downloadable source publication (2027-01-01 ET)
+
+The owner has confirmed redistribution permission. Actual book-source files are now being added separately from the earlier test indexes and independent demonstrations. [Source publication tracker](SOURCE_PUBLICATION.md) distinguishes the published files and retests from the prior 497 private test units. Start with [B6 actual .asm files](B6/source/README.md).
