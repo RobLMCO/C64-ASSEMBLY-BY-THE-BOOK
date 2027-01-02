@@ -56,3 +56,8 @@ The three previously pending DATA-encoded routines were packaged from the visual
 | 150–151 | 164–165 | Three-region raster interrupt routine | PASS (127 exact DATA bytes) | PASS bounded | Hardware IRQ installed vector $C032, preserving prior $EA31 in its workspace. Actual IRQ execution cycled X=2,1,0,2 at raster lines 50,130,172,50; next compare values loaded were 129,170,49,129; VIC bitmap/text/multicolor bits and background values transitioned as expected. This checks the live raster interrupt and registers, not a pixel-by-pixel comparison of the BASIC graphics demo. |
 
 Earlier pending rows above are superseded by these concrete results. BASIC-only examples, and potentially unindexed references elsewhere in the book, remain outside this assembly-specific batch.
+
+
+## Published source (2027-01-02)
+
+[Seven original source units and one separately corrected variant, with fresh assembly and emulator evidence](source/README.md). Six are DATA-byte wrappers, one is the printed raster-wait mnemonic fragment. All eight assemble. Six original scoped passes, one original failed toggle-off vector, corrected stock-ROM version passes. BASIC host programs remain outside this assembly-specific publication.
